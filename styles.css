@@ -224,11 +224,13 @@ html[data-mode="dark"] .lamp__bulb {
 }
 html[data-mode="dark"] .hero__figure {
   background: none;
+  overflow: visible;
 }
-html[data-mode="dark"] .hero__figure::before {
-  content: ''; position: absolute; inset: 0; z-index: 0;
-  background: radial-gradient(46% 40% at 50% 44%, rgba(232, 228, 224, .17) 0%, rgba(232, 228, 224, .07) 46%, transparent 74%);
-  pointer-events: none;
+/* No panel, no glow and no shadow behind the figure in dark mode: the photo
+   sits straight on the page background. Separation comes from lifting the
+   image's own tone, which adds no geometry at all. */
+html[data-mode="dark"] .hero__print img {
+  filter: brightness(1.08) contrast(1.03);
 }
 .hero__print { position: relative; max-width: 30rem; margin-inline: auto; }
 .hero__print::after {
