@@ -1070,108 +1070,236 @@
 
     </section>
 
-    <section class="room" data-room-panel="build" aria-labelledby="roomBuildTitle">
+    <section class="room room--project" data-room-panel="build" aria-labelledby="roomBuildTitle">
       <p class="room__num">04</p>
       <h2 class="room__title" id="roomBuildTitle">Automation & Web</h2>
       <p class="room__lede">Systems that people actually open on a Monday morning: a database behind them, a phone in front of them, and no reason for either to fall over.</p>
 
-      <article class="proj proj--lead">
-        <p class="proj__kicker">Client work · Supabase</p>
-        <h3 class="proj__title">ELGAZZAR Institutes</h3>
-        <p class="proj__text">The management system an institute runs on: a static JavaScript front end reading live from Supabase, with roles for admin, secretary and teacher across groups, branches, grade levels, subjects and students. I built it, I maintain it, and I loaded the real data: the teachers, the groups and the full timetable.</p>
-        <ul class="tags"><li>Supabase</li><li>JavaScript</li><li>roles</li></ul>
+      <article class="proj proj--lead proj--page">
+        <div class="proj__top">
+          <div class="proj__head">
+            <p class="proj__kicker">Client work · Supabase</p>
+            <h3 class="proj__title">ELGAZZAR Institutes</h3>
+            <p class="proj__sub">The management system an institute runs on</p>
+            <ul class="tags"><li>Supabase</li><li>JavaScript</li><li>roles</li></ul>
+          </div>
+          <figure class="proj__fig">
+            <img class="proj__shot" src="cover-elgazzar.png" alt="A designed cover for the ELGAZZAR Institutes system: a timetable grid with role markers." width="1200" height="750" loading="eager" decoding="async">
+            <figcaption>Designed cover: groups, branches and a timetable in one system.</figcaption>
+          </figure>
+        </div>
+        <div class="proj__body">
+          <section class="proj__block">
+            <h4>What it is</h4>
+            <p>An institute's whole operation in one web app: groups, branches, grade levels, subjects, teachers and students, with a role for each kind of user. A static JavaScript front end reading live from Supabase, so there is no server of mine to keep alive.</p>
+          </section>
+          <section class="proj__block">
+            <h4>What I did</h4>
+            <ul><li>Built the front end and the Supabase schema behind it, with roles for admin, secretary and teacher.</li><li>Loaded the real data: the teachers, the groups and the full timetable, which is what makes it the system they actually use.</li><li>Maintain it since: it is client work that is still running.</li></ul>
+          </section>
+          <section class="proj__block">
+            <h4>Result</h4>
+            <dl class="proj__facts">
+              <div><dt>3</dt><dd>roles: admin, secretary, teacher</dd></div>
+              <div><dt>1</dt><dd>institute running on it, with its real timetable loaded</dd></div>
+            </dl>
+          </section>
+        </div>
       </article>
 
-      <article class="proj">
-        <p class="proj__kicker">Offline-first PWA</p>
-        <h3 class="proj__title">Sayyad centre app</h3>
-        <p class="proj__text">A tutoring centre's attendance and grades app that keeps working with no internet at all: IndexedDB with a localStorage fallback, a service worker, and an automatic Supabase sync the moment the connection returns. Arabic interface, right to left.</p>
-        <ul class="tags"><li>PWA</li><li>IndexedDB</li><li>service worker</li><li>Supabase</li></ul>
-        <p class="proj__links"><a href="https://github.com/Mahmoud-Mansour5/sayyad-center-pwa" target="_blank" rel="noopener">Repository ↗</a></p>
+      <article class="proj proj--lead proj--page">
+        <div class="proj__top">
+          <div class="proj__head">
+            <p class="proj__kicker">Offline-first PWA</p>
+            <h3 class="proj__title">Sayyad centre app</h3>
+            <p class="proj__sub">Attendance and grades that work with no internet</p>
+            <ul class="tags"><li>PWA</li><li>IndexedDB</li><li>service worker</li><li>Supabase</li></ul>
+            <p class="proj__links"><a href="https://github.com/Mahmoud-Mansour5/sayyad-center-pwa" target="_blank" rel="noopener">Repository ↗</a></p>
+          </div>
+          <figure class="proj__fig">
+            <img class="proj__shot" src="cover-sayyad.png" alt="A designed cover for the Sayyad centre app: an attendance sheet with a sync arrow." width="1200" height="750" loading="eager" decoding="async">
+            <figcaption>Designed cover: recorded offline, synced when the line comes back.</figcaption>
+          </figure>
+        </div>
+        <div class="proj__body">
+          <section class="proj__block">
+            <h4>What it is</h4>
+            <p>A tutoring centre's attendance and grades app built for the case where the wifi is not there. Everything is written locally first and synced to Supabase when the connection returns, so a teacher never stands in front of a class waiting for a page to load.</p>
+          </section>
+          <section class="proj__block">
+            <h4>What I did</h4>
+            <ul><li>Built the offline layer: IndexedDB with a localStorage fallback, and a service worker so the app itself loads offline.</li><li>Wrote the sync that reconciles local writes with Supabase once the connection is back.</li><li>Built the interface in Arabic, right to left, for the people who use it every day.</li></ul>
+          </section>
+          <section class="proj__block">
+            <h4>Result</h4>
+            <dl class="proj__facts">
+              <div><dt>2</dt><dd>storage layers: IndexedDB, with a localStorage fallback</dd></div>
+              <div><dt>1</dt><dd>sync to Supabase, automatic on reconnect</dd></div>
+            </dl>
+          </section>
+        </div>
       </article>
 
-      <article class="proj">
-        <p class="proj__kicker">Second client, same system</p>
-        <h3 class="proj__title">Attef centre app</h3>
-        <p class="proj__text">The same offline-first app rebuilt for a second centre with its own branding and data model, which is where the shared pieces of the first one finally got properly separated.</p>
-        <ul class="tags"><li>PWA</li><li>IndexedDB</li><li>RTL</li></ul>
-        <p class="proj__links"><a href="https://github.com/Mahmoud-Mansour5/attef-center-app" target="_blank" rel="noopener">Repository ↗</a></p>
+      <article class="proj proj--lead proj--page">
+        <div class="proj__top">
+          <div class="proj__head">
+            <p class="proj__kicker">Second client, same system</p>
+            <h3 class="proj__title">Attef centre app</h3>
+            <p class="proj__sub">The same offline app, a second centre</p>
+            <ul class="tags"><li>PWA</li><li>IndexedDB</li><li>RTL</li></ul>
+            <p class="proj__links"><a href="https://github.com/Mahmoud-Mansour5/attef-center-app" target="_blank" rel="noopener">Repository ↗</a></p>
+          </div>
+          <figure class="proj__fig">
+            <img class="proj__shot" src="cover-attef.png" alt="A designed cover for the Attef centre app: the same app frame with a different header mark." width="1200" height="750" loading="eager" decoding="async">
+            <figcaption>Designed cover: one app, a second centre's branding and data.</figcaption>
+          </figure>
+        </div>
+        <div class="proj__body">
+          <section class="proj__block">
+            <h4>What it is</h4>
+            <p>The Sayyad app rebuilt for a second tutoring centre with its own branding and its own data model. Building it twice is what forced the shared pieces apart from the parts that were never really shared.</p>
+          </section>
+          <section class="proj__block">
+            <h4>What I did</h4>
+            <ul><li>Rebuilt the app for a second centre rather than copying the first one, so the branding and the data model could diverge where they needed to.</li><li>Pulled out the parts both centres use into something reusable, which is the version that should have existed the first time.</li><li>Ran it for the second centre as client work.</li></ul>
+          </section>
+          <section class="proj__block">
+            <h4>Result</h4>
+            <dl class="proj__facts">
+              <div><dt>2</dt><dd>centres running the same system</dd></div>
+              <div><dt>1</dt><dd>shared core, separated on the second build</dd></div>
+            </dl>
+          </section>
+        </div>
       </article>
 
-      <article class="proj">
-        <p class="proj__kicker">Client work · n8n</p>
-        <h3 class="proj__title">Instagram comment and DM automation</h3>
-        <p class="proj__text">A keyword in a comment, a DM or a story reply starts the workflow: it answers in the thread, opens a private conversation, and holds the link until the person follows the account. The gate is the interesting part. Instagram will not tell you from a comment whether someone follows you, so the check has to happen inside the DM, after one more interaction, which reshapes the whole flow. Scoped as a proof of concept on the client's own account before anything bigger.</p>
-        <ol class="flow" aria-label="How the workflow runs">
-          <li class="flow__step">
-            <span class="flow__dot" aria-hidden="true">01</span>
-            <span class="flow__body">
-              <span class="flow__label">Trigger</span>
-              <span class="flow__title">Comment, DM or story reply</span>
-              <span class="flow__note">Three entry points, one keyword match.</span>
-            </span>
-          </li>
-          <li class="flow__step">
-            <span class="flow__dot" aria-hidden="true">02</span>
-            <span class="flow__body">
-              <span class="flow__label">Answer</span>
-              <span class="flow__title">Reply in the thread</span>
-              <span class="flow__note">So the comment never sits there unanswered.</span>
-            </span>
-          </li>
-          <li class="flow__step">
-            <span class="flow__dot" aria-hidden="true">03</span>
-            <span class="flow__body">
-              <span class="flow__label">Open DM</span>
-              <span class="flow__title">A private conversation starts</span>
-              <span class="flow__note">The only place the link is ever sent.</span>
-            </span>
-          </li>
-          <li class="flow__step">
-            <span class="flow__dot" aria-hidden="true">04</span>
-            <span class="flow__body">
-              <span class="flow__label">Follow gate</span>
-              <span class="flow__title">Follow checked inside the DM</span>
-              <span class="flow__note">Instagram exposes no follow state from a comment, so the gate needs one DM interaction first.</span>
-            </span>
-          </li>
-          <li class="flow__step">
-            <span class="flow__dot" aria-hidden="true">05</span>
-            <span class="flow__body">
-              <span class="flow__label">Hand off</span>
-              <span class="flow__title">Link delivered, lead tagged</span>
-              <span class="flow__note">Every request logged, so the client sees who asked and what for.</span>
-            </span>
-          </li>
-        </ol>
-        <p class="flow__cap">Five nodes, one account, built on n8n against the Instagram Graph API.</p>
-        <ul class="tags"><li>n8n</li><li>Instagram Graph API</li><li>webhooks</li><li>follow gate</li></ul>
+      <article class="proj proj--lead proj--page">
+        <div class="proj__top">
+          <div class="proj__head">
+            <p class="proj__kicker">Client work · n8n</p>
+            <h3 class="proj__title">Instagram comment and DM automation</h3>
+            <p class="proj__sub">A keyword in a comment, a conversation in the DMs</p>
+            <ul class="tags"><li>n8n</li><li>Instagram Graph API</li><li>webhooks</li><li>follow gate</li></ul>
+          </div>
+          <figure class="proj__fig">
+            <img class="proj__shot" src="cover-instagram.png" alt="A designed cover for the Instagram automation: a comment turning into a DM, with a gate in between." width="1200" height="750" loading="eager" decoding="async">
+            <figcaption>Designed cover: the comment, the DM, and the gate that has to happen inside it.</figcaption>
+          </figure>
+        </div>
+        <div class="proj__body">
+          <section class="proj__block">
+            <h4>What it is</h4>
+            <p>A keyword in a comment, a DM or a story reply starts a workflow: it answers in the thread, opens a private conversation, and holds the link until the person follows the account. The gate is the interesting part, because Instagram will not tell you from a comment whether someone follows you.</p>
+          </section>
+          <section class="proj__block">
+            <h4>What I did</h4>
+            <ul><li>Built the n8n workflow from the comment through to the DM, on the client's own account.</li><li>Worked out where the follow check can actually happen, which is inside the DM after one more interaction, and rebuilt the flow around that.</li><li>Scoped it as a proof of concept before anything bigger was promised.</li></ul>
+          </section>
+          <section class="proj__block">
+            <h4>Result</h4>
+            <dl class="proj__facts">
+              <div><dt>3</dt><dd>entry points: comment, DM, story reply</dd></div>
+              <div><dt>1</dt><dd>follow gate, checked inside the DM</dd></div>
+            </dl>
+          </section>
+        </div>
       </article>
 
-      <article class="proj">
-        <img class="proj__shot" src="proj-technokami.jpg" alt="The TechnoKami business suite dashboard: revenue tiles, inventory and recent invoices." width="1200" height="750" loading="lazy" decoding="async">
-        <p class="proj__kicker">Business suite</p>
-        <h3 class="proj__title">TechnoKami</h3>
-        <p class="proj__text">A small-business suite in four screens: dashboard, point of sale, inventory and invoice records, built as a working demo for a software brand and deployed on Vercel.</p>
-        <ul class="tags"><li>HTML</li><li>CSS</li><li>JS</li></ul>
-        <p class="proj__links"><a href="https://technokami-business-suite.vercel.app" target="_blank" rel="noopener">Live site ↗</a> · <a href="https://github.com/Mahmoud-Mansour5/technokami-business-suite" target="_blank" rel="noopener">Repository ↗</a></p>
+      <article class="proj proj--lead proj--page">
+        <div class="proj__top">
+          <div class="proj__head">
+            <p class="proj__kicker">Business suite</p>
+            <h3 class="proj__title">TechnoKami</h3>
+            <p class="proj__sub">Four screens a small business actually uses</p>
+            <ul class="tags"><li>HTML</li><li>CSS</li><li>JS</li></ul>
+            <p class="proj__links"><a href="https://technokami-business-suite.vercel.app" target="_blank" rel="noopener">Live site ↗</a> · <a href="https://github.com/Mahmoud-Mansour5/technokami-business-suite" target="_blank" rel="noopener">Repository ↗</a></p>
+          </div>
+          <figure class="proj__fig">
+            <img class="proj__shot" src="proj-technokami.jpg" alt="The TechnoKami business suite dashboard: revenue tiles, inventory and recent invoices." width="1200" height="750" loading="eager" decoding="async">
+            <figcaption>The TechnoKami business suite dashboard: revenue tiles, inventory and recent invoices.</figcaption>
+          </figure>
+        </div>
+        <div class="proj__body">
+          <section class="proj__block">
+            <h4>What it is</h4>
+            <p>A small-business suite in four screens: dashboard, point of sale, inventory and invoice records. Built as a working demo for a software brand rather than a mockup, and deployed on Vercel.</p>
+          </section>
+          <section class="proj__block">
+            <h4>What I did</h4>
+            <ul><li>Built the four screens as one working app: dashboard, point of sale, inventory, invoices.</li><li>Wired the screens to each other so a sale moves the stock and lands in the records.</li><li>Deployed it on Vercel as the brand's demo.</li></ul>
+          </section>
+          <section class="proj__block">
+            <h4>Result</h4>
+            <dl class="proj__facts">
+              <div><dt>4</dt><dd>screens: dashboard, point of sale, inventory, invoices</dd></div>
+            </dl>
+          </section>
+        </div>
       </article>
 
-      <article class="proj">
-        <p class="proj__kicker">Static site</p>
-        <h3 class="proj__title">Azzar website</h3>
-        <p class="proj__text">A hand-built static site with its own image set: the kind of small business site that has to be finished in a week without a framework and still look deliberate.</p>
-        <ul class="tags"><li>HTML</li><li>CSS</li></ul>
-        <p class="proj__links"><a href="https://github.com/Mahmoud-Mansour5/azzar-website" target="_blank" rel="noopener">Repository ↗</a></p>
+      <article class="proj proj--lead proj--page">
+        <div class="proj__top">
+          <div class="proj__head">
+            <p class="proj__kicker">Static site</p>
+            <h3 class="proj__title">Azzar website</h3>
+            <p class="proj__sub">A small business site, hand-built, one week</p>
+            <ul class="tags"><li>HTML</li><li>CSS</li></ul>
+            <p class="proj__links"><a href="https://github.com/Mahmoud-Mansour5/azzar-website" target="_blank" rel="noopener">Repository ↗</a></p>
+          </div>
+          <figure class="proj__fig">
+            <img class="proj__shot" src="cover-azzar.png" alt="A designed cover for the Azzar website: a browser frame over a set of image tiles." width="1200" height="750" loading="eager" decoding="async">
+            <figcaption>Designed cover: the page and the image set it was built around.</figcaption>
+          </figure>
+        </div>
+        <div class="proj__body">
+          <section class="proj__block">
+            <h4>What it is</h4>
+            <p>A hand-built static site with its own image set. The kind of small business site that has to be finished in a week without a framework and still look deliberate rather than templated.</p>
+          </section>
+          <section class="proj__block">
+            <h4>What I did</h4>
+            <ul><li>Built the site and its image set by hand, no framework and no page builder.</li><li>Kept it to plain HTML and CSS so the client can host it anywhere.</li><li>Delivered inside the week it was scoped for.</li></ul>
+          </section>
+          <section class="proj__block">
+            <h4>Result</h4>
+            <dl class="proj__facts">
+              <div><dt>0</dt><dd>frameworks, plain HTML and CSS</dd></div>
+              <div><dt>1</dt><dd>week from brief to live</dd></div>
+            </dl>
+          </section>
+        </div>
       </article>
 
-      <article class="proj">
-        <img class="proj__shot" src="proj-icecream.jpg" alt="The ice cream shop site: the opening screen with its flavour photography." width="1200" height="750" loading="lazy" decoding="async">
-        <p class="proj__kicker">Front end</p>
-        <h3 class="proj__title">Ice cream shop site</h3>
-        <p class="proj__text">A responsive shop page with menu sections and motion on scroll, laid out so it still works on a phone. Live on Netlify.</p>
-        <ul class="tags"><li>HTML</li><li>CSS</li><li>JS</li></ul>
-        <p class="proj__links"><a href="https://ice-cream-webstyle.netlify.app/" target="_blank" rel="noopener">Live site ↗</a> · <a href="https://github.com/Mahmoud-Mansour5/Ice-cream-website" target="_blank" rel="noopener">Repository ↗</a></p>
+      <article class="proj proj--lead proj--page">
+        <div class="proj__top">
+          <div class="proj__head">
+            <p class="proj__kicker">Front end</p>
+            <h3 class="proj__title">Ice cream shop site</h3>
+            <p class="proj__sub">A shop page that still works on a phone</p>
+            <ul class="tags"><li>HTML</li><li>CSS</li><li>JS</li></ul>
+            <p class="proj__links"><a href="https://ice-cream-webstyle.netlify.app/" target="_blank" rel="noopener">Live site ↗</a> · <a href="https://github.com/Mahmoud-Mansour5/Ice-cream-website" target="_blank" rel="noopener">Repository ↗</a></p>
+          </div>
+          <figure class="proj__fig">
+            <img class="proj__shot" src="proj-icecream.jpg" alt="The ice cream shop site: the opening screen with its flavour photography." width="1200" height="750" loading="eager" decoding="async">
+            <figcaption>The ice cream shop site: the opening screen with its flavour photography.</figcaption>
+          </figure>
+        </div>
+        <div class="proj__body">
+          <section class="proj__block">
+            <h4>What it is</h4>
+            <p>A responsive shop page with menu sections and motion on scroll, laid out so it still works on a phone. Live on Netlify.</p>
+          </section>
+          <section class="proj__block">
+            <h4>What I did</h4>
+            <ul><li>Built the layout mobile-first, with menu sections that hold together at phone width.</li><li>Added motion on scroll that does not fight the scroll on a touch screen.</li><li>Deployed it on Netlify.</li></ul>
+          </section>
+          <section class="proj__block">
+            <h4>Result</h4>
+            <dl class="proj__facts">
+              <div><dt>1</dt><dd>page, live on Netlify</dd></div>
+            </dl>
+          </section>
+        </div>
       </article>
 
     </section>
