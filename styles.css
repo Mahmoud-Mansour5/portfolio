@@ -1005,3 +1005,34 @@ html[data-mode="dark"] .hero__print::before {
   .room--project .room__num,
   .room--project .room__title { display: none; }
 }
+
+/* ---------- CTA pass ---------- */
+/* The end-of-door ask was the weakest thing on the page: a hairline ghost pill
+   floating in empty space, with no line to lead into it. */
+.room__end {
+  margin-top: 3.2rem;
+  padding-top: 2.2rem;
+  border-top: 1px solid var(--line-2);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.8rem;
+}
+.room__end p {
+  font-family: var(--display);
+  font-size: clamp(1.35rem, 4.6vw, 1.95rem);
+  line-height: 1.06; letter-spacing: -.012em;
+  color: var(--ink); max-width: 24ch;
+}
+.room__end .btn { margin-left: auto; }
+@media (max-width: 719px) {
+  .room__end { flex-direction: column; align-items: stretch; }
+  .room__end .btn { margin-left: 0; justify-content: center; }
+}
+/* the secondary pill's hairline was almost invisible on paper */
+.btn--ghost { border-color: color-mix(in srgb, var(--ink) 30%, transparent); }
+.btn--ghost:hover { border-color: var(--ink); background: color-mix(in srgb, var(--ink) 5%, transparent); }
+/* the arrow inside the primary pill needs to read on brass */
+.btn--solid .btn__badge { color: #14100C; transition: transform .4s var(--ease); }
+.btn--solid:hover .btn__badge { transform: translate(2px, 2px); }
+/* project links: give them a hover state and an arrow that matches the underline */
+.proj__links a { border-bottom-color: var(--signal-deep); transition: color .25s, border-color .25s; }
+.proj__links a:hover { color: var(--signal-deep); border-bottom-color: var(--ink); }
+.proj__links a::after { content: ' ↗'; font-size: .92em; }
