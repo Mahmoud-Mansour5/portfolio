@@ -864,57 +864,208 @@
 
     </section>
 
-    <section class="room" data-room-panel="data" aria-labelledby="roomDataTitle">
+    <section class="room room--project" data-room-panel="data" aria-labelledby="roomDataTitle">
       <p class="room__num">03</p>
       <h2 class="room__title" id="roomDataTitle">Data Analysis</h2>
       <p class="room__lede">A table is not an answer. Every project here ends with a decision someone can act on, or with a number I can defend when someone asks how it was measured.</p>
 
-      <article class="proj proj--lead">
-        <p class="proj__kicker">Retail analytics · 541K rows</p>
-        <h3 class="proj__title">RFM segmentation</h3>
-        <p class="proj__text">541,909 retail transactions cleaned and validated, then scored on recency, frequency and monetary value per customer, scaled, clustered with K-Means, and cut into four segments that each got a marketing recommendation instead of a chart nobody acts on.</p>
-        <ul class="tags"><li>pandas</li><li>K-Means</li><li>PCA</li><li>EDA</li></ul>
-        <p class="proj__links"><a href="https://github.com/Mahmoud-Mansour5/Online-Retail-Customer-Analytics-RFM-Segmentation" target="_blank" rel="noopener">Repository ↗</a></p>
+      <article class="proj proj--lead proj--page">
+        <div class="proj__top">
+          <div class="proj__head">
+            <p class="proj__kicker">Retail analytics · 541K rows</p>
+            <h3 class="proj__title">RFM segmentation</h3>
+            <p class="proj__sub">541,909 transactions turned into four kinds of customer</p>
+            <ul class="tags"><li>pandas</li><li>K-Means</li><li>PCA</li><li>EDA</li></ul>
+            <p class="proj__links"><a href="https://github.com/Mahmoud-Mansour5/Online-Retail-Customer-Analytics-RFM-Segmentation" target="_blank" rel="noopener">Repository ↗</a></p>
+          </div>
+          <figure class="proj__fig">
+            <img class="proj__shot" src="cover-rfm.png" alt="A designed cover for the RFM segmentation: customers plotted as dots in four clusters." width="1200" height="750" loading="eager" decoding="async">
+            <figcaption>Designed cover: customers clustered on recency, frequency and value.</figcaption>
+          </figure>
+        </div>
+        <div class="proj__body">
+          <section class="proj__block">
+            <h4>What it is</h4>
+            <p>A year of retail transactions cleaned into one row per customer, scored on recency, frequency and monetary value, then clustered so the answer is not a table but four groups a marketing team can act on.</p>
+          </section>
+          <section class="proj__block">
+            <h4>What I did</h4>
+            <ul><li>Cleaned and validated 541,909 raw transactions and reduced them to 4,322 customer rows, one per customer.</li><li>Scored every customer on recency, frequency and monetary value, scaled the scores and clustered them with K-Means, with PCA for the view.</li><li>Wrote the segment profiles and a recommendation for each, instead of leaving the reader with a chart.</li></ul>
+          </section>
+          <section class="proj__block">
+            <h4>Result</h4>
+            <dl class="proj__facts">
+              <div><dt>541,909</dt><dd>raw retail transactions cleaned and validated</dd></div>
+              <div><dt>4,322</dt><dd>customers after the RFM aggregation</dd></div>
+              <div><dt>4</dt><dd>segments, each with its own recommendation</dd></div>
+            </dl>
+          </section>
+        </div>
       </article>
 
-      <article class="proj">
-        <p class="proj__kicker">Security ML</p>
-        <h3 class="proj__title">Cyber attack detection</h3>
-        <p class="proj__text">Binary intrusion detection on UNSW-NB15 with a full scikit-learn pipeline: RobustScaler, SelectKBest, PCA and LinearSVC, split before preprocessing so nothing leaks, then deployed as a Streamlit app.</p>
-        <ul class="tags"><li>scikit-learn</li><li>PCA</li><li>LinearSVC</li></ul>
-        <p class="proj__links"><a href="https://github.com/Mahmoud-Mansour5/Cyber_Attack_Detection" target="_blank" rel="noopener">Repository ↗</a></p>
+      <article class="proj proj--lead proj--page">
+        <div class="proj__top">
+          <div class="proj__head">
+            <p class="proj__kicker">Security ML</p>
+            <h3 class="proj__title">Cyber attack detection</h3>
+            <p class="proj__sub">Intrusion detection without leaking the test set</p>
+            <ul class="tags"><li>scikit-learn</li><li>PCA</li><li>LinearSVC</li></ul>
+            <p class="proj__links"><a href="https://github.com/Mahmoud-Mansour5/Cyber_Attack_Detection" target="_blank" rel="noopener">Repository ↗</a></p>
+          </div>
+          <figure class="proj__fig">
+            <img class="proj__shot" src="cover-cyber.png" alt="A designed cover for cyber attack detection: network nodes behind a shield outline." width="1200" height="750" loading="eager" decoding="async">
+            <figcaption>Designed cover: traffic classified before it reaches the network.</figcaption>
+          </figure>
+        </div>
+        <div class="proj__body">
+          <section class="proj__block">
+            <h4>What it is</h4>
+            <p>Binary intrusion detection on UNSW-NB15 with a full scikit-learn pipeline, built so the preprocessing never sees the test set. RobustScaler, SelectKBest, PCA and a LinearSVC, then served as a Streamlit app.</p>
+          </section>
+          <section class="proj__block">
+            <h4>What I did</h4>
+            <ul><li>Split the data before any preprocessing, so the scaling, the feature selection and the PCA are fitted on training data only.</li><li>Built the pipeline end to end in scikit-learn and kept it in one object, so training and serving cannot drift apart.</li><li>Deployed it as a Streamlit app that classifies a connection record.</li></ul>
+          </section>
+          <section class="proj__block">
+            <h4>Result</h4>
+            <dl class="proj__facts">
+              <div><dt>4</dt><dd>pipeline steps: RobustScaler, SelectKBest, PCA, LinearSVC</dd></div>
+              <div><dt>0</dt><dd>test rows seen during preprocessing</dd></div>
+            </dl>
+          </section>
+        </div>
       </article>
 
-      <article class="proj">
-        <p class="proj__kicker">Rules and a model</p>
-        <h3 class="proj__title">Heart disease, two ways</h3>
-        <p class="proj__text">Two answers to the same question: an Experta rule base written from clinical criteria, and a decision tree trained on the same data, side by side so you can see exactly where the rules and the model disagree.</p>
-        <ul class="tags"><li>Experta</li><li>decision tree</li></ul>
-        <p class="proj__links"><a href="https://github.com/Mahmoud-Mansour5/Heart-Disease-Detection-Project" target="_blank" rel="noopener">Repository ↗</a></p>
+      <article class="proj proj--lead proj--page">
+        <div class="proj__top">
+          <div class="proj__head">
+            <p class="proj__kicker">Rules and a model</p>
+            <h3 class="proj__title">Heart disease, two ways</h3>
+            <p class="proj__sub">Clinical rules and a decision tree, side by side</p>
+            <ul class="tags"><li>Experta</li><li>decision tree</li></ul>
+            <p class="proj__links"><a href="https://github.com/Mahmoud-Mansour5/Heart-Disease-Detection-Project" target="_blank" rel="noopener">Repository ↗</a></p>
+          </div>
+          <figure class="proj__fig">
+            <img class="proj__shot" src="cover-heart.png" alt="A designed cover for heart disease detection: a rule list beside a decision tree splitting into branches." width="1200" height="750" loading="eager" decoding="async">
+            <figcaption>Designed cover: the same question answered by rules and by a tree.</figcaption>
+          </figure>
+        </div>
+        <div class="proj__body">
+          <section class="proj__block">
+            <h4>What it is</h4>
+            <p>Two answers to one question. An Experta rule base written from clinical criteria, and a decision tree trained on the same data, kept side by side so you can see where the rules and the model disagree and why.</p>
+          </section>
+          <section class="proj__block">
+            <h4>What I did</h4>
+            <ul><li>Wrote the rule base in Experta from the clinical criteria rather than fitting it to the data.</li><li>Trained the decision tree on the same records and put both answers next to each other in one interface.</li><li>Used the disagreements as the interesting part: each one is a place where a threshold and a learned split part ways.</li></ul>
+          </section>
+          <section class="proj__block">
+            <h4>Result</h4>
+            <dl class="proj__facts">
+              <div><dt>2</dt><dd>approaches to the same diagnosis: rules and a learned tree</dd></div>
+              <div><dt>1</dt><dd>interface where their answers can be compared</dd></div>
+            </dl>
+          </section>
+        </div>
       </article>
 
-      <article class="proj">
-        <p class="proj__kicker">Deployed model</p>
-        <h3 class="proj__title">Insurance fraud detector</h3>
-        <p class="proj__text">A fraud classifier shipped with its encoders and feature selection saved beside the model, served as a Streamlit app that scores a claim and shows which fields pushed the decision.</p>
-        <ul class="tags"><li>scikit-learn</li><li>Streamlit</li></ul>
-        <p class="proj__links"><a href="https://insurance-fraud-detector-552005.streamlit.app/" target="_blank" rel="noopener">Live app ↗</a> · <a href="https://github.com/Mahmoud-Mansour5/insurance-fraud-detector" target="_blank" rel="noopener">Repository ↗</a></p>
+      <article class="proj proj--lead proj--page">
+        <div class="proj__top">
+          <div class="proj__head">
+            <p class="proj__kicker">Deployed model</p>
+            <h3 class="proj__title">Insurance fraud detector</h3>
+            <p class="proj__sub">A claim scored, and the fields that pushed it</p>
+            <ul class="tags"><li>scikit-learn</li><li>Streamlit</li></ul>
+            <p class="proj__links"><a href="https://insurance-fraud-detector-552005.streamlit.app/" target="_blank" rel="noopener">Live app ↗</a> · <a href="https://github.com/Mahmoud-Mansour5/insurance-fraud-detector" target="_blank" rel="noopener">Repository ↗</a></p>
+          </div>
+          <figure class="proj__fig">
+            <img class="proj__shot" src="cover-fraud.png" alt="A designed cover for the insurance fraud detector: a claim form with one field flagged." width="1200" height="750" loading="eager" decoding="async">
+            <figcaption>Designed cover: one claim, and the fields that moved the score.</figcaption>
+          </figure>
+        </div>
+        <div class="proj__body">
+          <section class="proj__block">
+            <h4>What it is</h4>
+            <p>A fraud classifier shipped as a working app rather than a notebook: the encoders and the feature selection are saved beside the model, and scoring a claim shows which fields pushed the decision instead of only the verdict.</p>
+          </section>
+          <section class="proj__block">
+            <h4>What I did</h4>
+            <ul><li>Built the encoding and feature selection so they are fitted once and saved with the model, which is what makes the app reproducible.</li><li>Served it in Streamlit with the claim form wired to the same pipeline the model was trained through.</li><li>Surfaced the fields behind each score, so the output can be argued with.</li></ul>
+          </section>
+          <section class="proj__block">
+            <h4>Result</h4>
+            <dl class="proj__facts">
+              <div><dt>1</dt><dd>saved pipeline: encoders, feature selection and model together</dd></div>
+              <div><dt>0</dt><dd>steps between the form and the model's own preprocessing</dd></div>
+            </dl>
+          </section>
+        </div>
       </article>
 
-      <article class="proj">
-        <p class="proj__kicker">Recommenders</p>
-        <h3 class="proj__title">Hybrid movie recommender</h3>
-        <p class="proj__text">Content-based filtering with TF-IDF and cosine similarity combined with SVD collaborative filtering on MovieLens 100K, so each half covers the other's weakness: over-specialisation on one side, cold start on the other.</p>
-        <ul class="tags"><li>TF-IDF</li><li>SVD</li><li>Streamlit</li></ul>
-        <p class="proj__links"><a href="https://hybrid-movie-recommendation-system-mma.streamlit.app/" target="_blank" rel="noopener">Live app ↗</a> · <a href="https://github.com/Mahmoud-Mansour5/Hybrid-Movie-Recommendation-System" target="_blank" rel="noopener">Repository ↗</a></p>
+      <article class="proj proj--lead proj--page">
+        <div class="proj__top">
+          <div class="proj__head">
+            <p class="proj__kicker">Recommenders</p>
+            <h3 class="proj__title">Hybrid movie recommender</h3>
+            <p class="proj__sub">Content and collaborative filtering, each covering the other</p>
+            <ul class="tags"><li>TF-IDF</li><li>SVD</li><li>Streamlit</li></ul>
+            <p class="proj__links"><a href="https://hybrid-movie-recommendation-system-mma.streamlit.app/" target="_blank" rel="noopener">Live app ↗</a> · <a href="https://github.com/Mahmoud-Mansour5/Hybrid-Movie-Recommendation-System" target="_blank" rel="noopener">Repository ↗</a></p>
+          </div>
+          <figure class="proj__fig">
+            <img class="proj__shot" src="cover-recsys.png" alt="A designed cover for the hybrid recommender: a grid of film tiles with one row lit." width="1200" height="750" loading="eager" decoding="async">
+            <figcaption>Designed cover: one title lit, its neighbours ranked.</figcaption>
+          </figure>
+        </div>
+        <div class="proj__body">
+          <section class="proj__block">
+            <h4>What it is</h4>
+            <p>Two recommenders in one: content-based filtering with TF-IDF and cosine similarity, and SVD collaborative filtering on MovieLens 100K. Each covers the other's weakness, over-specialisation on one side and cold start on the other.</p>
+          </section>
+          <section class="proj__block">
+            <h4>What I did</h4>
+            <ul><li>Built the content side on TF-IDF and cosine similarity over the film metadata.</li><li>Built the collaborative side as SVD over the ratings matrix.</li><li>Combined them and served the result in Streamlit, with the two signals visible rather than averaged into one opaque number.</li></ul>
+          </section>
+          <section class="proj__block">
+            <h4>Result</h4>
+            <dl class="proj__facts">
+              <div><dt>2</dt><dd>recommenders combined: content-based and collaborative</dd></div>
+              <div><dt>MovieLens 100K</dt><dd>the ratings set behind the collaborative half</dd></div>
+            </dl>
+          </section>
+        </div>
       </article>
 
-      <article class="proj">
-        <p class="proj__kicker">Audio classification</p>
-        <h3 class="proj__title">EcoGuard: forest threat detection</h3>
-        <p class="proj__text">Chainsaws, gunshots and fire, heard in forest audio: several public forest-audio datasets merged and standardised to short mono clips, MFCC and log-mel features, classical models compared against a CRNN, and the result surfaced in a Streamlit dashboard.</p>
-        <ul class="tags"><li>MFCC</li><li>CRNN</li><li>audio</li></ul>
-        <p class="proj__links"><a href="https://github.com/Mahmoud-Mansour5/forest-threat-detection" target="_blank" rel="noopener">Repository ↗</a></p>
+      <article class="proj proj--lead proj--page">
+        <div class="proj__top">
+          <div class="proj__head">
+            <p class="proj__kicker">Audio classification</p>
+            <h3 class="proj__title">EcoGuard: forest threat detection</h3>
+            <p class="proj__sub">Chainsaws and gunshots, heard in forest audio</p>
+            <ul class="tags"><li>MFCC</li><li>CRNN</li><li>audio</li></ul>
+            <p class="proj__links"><a href="https://github.com/Mahmoud-Mansour5/forest-threat-detection" target="_blank" rel="noopener">Repository ↗</a></p>
+          </div>
+          <figure class="proj__fig">
+            <img class="proj__shot" src="cover-ecoguard.png" alt="A designed cover for EcoGuard: a row of audio waveform bars with one spike highlighted." width="1200" height="750" loading="eager" decoding="async">
+            <figcaption>Designed cover: a forest recording, and the sound that does not belong.</figcaption>
+          </figure>
+        </div>
+        <div class="proj__body">
+          <section class="proj__block">
+            <h4>What it is</h4>
+            <p>Threat sounds in forest audio: several public forest-audio datasets merged and standardised to short mono clips, MFCC and log-mel features, classical models compared against a CRNN, and the result surfaced in a Streamlit dashboard.</p>
+          </section>
+          <section class="proj__block">
+            <h4>What I did</h4>
+            <ul><li>Merged several public forest-audio datasets and standardised them into short mono clips so the models see the same input.</li><li>Extracted MFCC and log-mel features and compared classical models against a CRNN on them.</li><li>Built the Streamlit dashboard that plays a clip and shows what the model heard.</li></ul>
+          </section>
+          <section class="proj__block">
+            <h4>Result</h4>
+            <dl class="proj__facts">
+              <div><dt>2</dt><dd>feature families: MFCC and log-mel</dd></div>
+              <div><dt>1</dt><dd>dashboard for listening to a clip and its verdict</dd></div>
+            </dl>
+          </section>
+        </div>
       </article>
 
     </section>
