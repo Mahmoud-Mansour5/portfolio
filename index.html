@@ -234,8 +234,8 @@
           <dd>defective images used in training, for any of them</dd>
         </div>
         <div>
-          <dt>K = 1–20</dt>
-          <dd>reference images enough to onboard a brand-new product</dd>
+          <dt>2,162</dt>
+              <dd>test images behind the comparison</dd>
         </div>
         <div>
           <dt>1</dt>
@@ -457,7 +457,7 @@
             <p class="story__where">Coursework that turned into real systems</p>
             <p>
               An Arabic NLP pipeline, a multilingual dialogue model, a benchmark on 104 flower
-              species, a database that had to survive 10 rejected inserts, and a cane that
+              species, a database that had to survive rejected inserts, and a cane that
               photographs the pavement and says what is in the way — in Arabic, out loud.
             </p>
           </li>
@@ -589,7 +589,7 @@
         <img class="proj__shot" src="proj-smartvision.jpg" alt="The SmartVision benchmark site: the hero and the category scores on VisA." width="1200" height="750" loading="lazy" decoding="async">
         <p class="proj__kicker">Graduation project · 2026</p>
         <h3 class="proj__title">SmartVision</h3>
-        <p class="proj__text">One-class quality inspection for industrial products. Twelve VisA categories and not a single defective image in training: DINOv2, PatchCore, AnomalyDINO, PaDiM and EfficientAD all run through one unified benchmark so the comparison means something. I own the DINOv2 baseline, the few-shot pilot and the harness, plus a coreset study that showed keeping 10% of the memory bank costs 0.005 AU-PRO.</p>
+        <p class="proj__text">One-class quality inspection for industrial products. Twelve VisA categories and not a single defective image in training: DINOv2, PatchCore, AnomalyDINO, PaDiM and EfficientAD all run through one unified benchmark so the comparison means something. I own the DINOv2 baseline, the few-shot pilot and the harness, plus a coreset study on how small the memory bank can get before the detector starts to lose accuracy.</p>
         <ul class="tags"><li>DINOv2</li><li>PatchCore</li><li>AnomalyDINO</li><li>PaDiM</li><li>EfficientAD</li></ul>
         <p class="proj__links"><a href="https://smartvision-io.vercel.app/" target="_blank" rel="noopener">Live site ↗</a> · <a href="#smartvision" data-sheet-close>Read the project ↗</a></p>
       </article>
@@ -597,7 +597,7 @@
       <article class="proj">
         <p class="proj__kicker">Deep learning · 104 classes</p>
         <h3 class="proj__title">Petals to the Metal</h3>
-        <p class="proj__text">Flower classification on the Petals to the Metal set, with a train, validation and test split I built myself. A CNN from scratch, a fine-tuned ResNet50, VGG16, GoogLeNet and a zero-shot Qwen-VL all ran on the same split, which is how you can tell what transfer learning actually buys.</p>
+        <p class="proj__text">104 classes and 16,465 images, with my own stratified 80/20 split of the training set and a separate test set. A CNN from scratch, a fine-tuned ResNet50, VGG16, GoogLeNet and a zero-shot Qwen-VL all ran on the same split, which is how you can tell what transfer learning actually buys.</p>
         <ul class="tags"><li>ResNet50</li><li>VGG16</li><li>Qwen-VL</li><li>PyTorch</li></ul>
       </article>
 
@@ -634,7 +634,7 @@
       <article class="proj proj--lead">
         <p class="proj__kicker">NLP course · 2026</p>
         <h3 class="proj__title">XDailyDialog: dialogue generation in two languages</h3>
-        <p class="proj__text">Six dialogue models, three architectures in each of English and Italian: seq2seq, a Transformer trained from scratch, and a fine-tuned mT5, all on XDailyDialog. mT5 won both languages, at perplexity 15.48 and 17.90 and BLEU 1.44 and 0.86. Shipped with a live demo and the dataset on Kaggle.</p>
+        <p class="proj__text">Six dialogue models, three architectures in each of English and Italian: seq2seq, a Transformer trained from scratch, and a fine-tuned mT5, all on XDailyDialog. mT5 had the lowest test perplexity in both languages, 15.50 English and 17.61 Italian, while the Transformer trained from scratch took the best BLEU in both. Shipped with a live demo and the dataset on Kaggle.</p>
         <ul class="tags"><li>mT5</li><li>Transformer</li><li>seq2seq</li><li>Hugging Face</li></ul>
         <p class="proj__links"><a href="https://huggingface.co/spaces/Mahmoud5Mansour/nlp-dialogue-demo" target="_blank" rel="noopener">Live demo ↗</a> · <a href="https://github.com/Mahmoud-Mansour5/xdailydialog-multilingual-dialogue-generation" target="_blank" rel="noopener">Repository ↗</a></p>
       </article>
@@ -650,7 +650,7 @@
       <article class="proj">
         <p class="proj__kicker">Classical NLP · Flask</p>
         <h3 class="proj__title">Review sentiment, Arabic and English</h3>
-        <p class="proj__text">Sentiment for movie reviews in both languages: a Naive Bayes classifier trained on 50,000 reviews, Arabic input auto-translated before scoring, wrapped in a Flask page that answers in under a second.</p>
+        <p class="proj__text">Sentiment for movie reviews in both languages: a Naive Bayes classifier trained on 50,000 reviews, Arabic input auto-translated before scoring, wrapped in a Flask page that scores a review in the browser.</p>
         <ul class="tags"><li>Naive Bayes</li><li>Flask</li><li>translation</li></ul>
         <p class="proj__links"><a href="https://github.com/Mahmoud-Mansour5/Sentiment-Analysis-from-movie-review" target="_blank" rel="noopener">Repository ↗</a></p>
       </article>
@@ -665,7 +665,7 @@
       <article class="proj proj--lead">
         <p class="proj__kicker">Retail analytics · 541K rows</p>
         <h3 class="proj__title">RFM segmentation</h3>
-        <p class="proj__text">541,000 retail transactions cleaned and validated, then scored on recency, frequency and monetary value per customer, scaled, clustered with K-Means, and cut into four segments that each got a marketing recommendation instead of a chart nobody acts on.</p>
+        <p class="proj__text">541,909 retail transactions cleaned and validated, then scored on recency, frequency and monetary value per customer, scaled, clustered with K-Means, and cut into four segments that each got a marketing recommendation instead of a chart nobody acts on.</p>
         <ul class="tags"><li>pandas</li><li>K-Means</li><li>PCA</li><li>EDA</li></ul>
         <p class="proj__links"><a href="https://github.com/Mahmoud-Mansour5/Online-Retail-Customer-Analytics-RFM-Segmentation" target="_blank" rel="noopener">Repository ↗</a></p>
       </article>
@@ -705,7 +705,7 @@
       <article class="proj">
         <p class="proj__kicker">Audio classification</p>
         <h3 class="proj__title">EcoGuard: forest threat detection</h3>
-        <p class="proj__text">Chainsaws, gunshots and fire, heard in forest audio: eight source datasets merged and standardised to 3-second mono clips, MFCC and log-mel features, six classical models compared against a CRNN, and the result surfaced in a Streamlit dashboard.</p>
+        <p class="proj__text">Chainsaws, gunshots and fire, heard in forest audio: several public forest-audio datasets merged and standardised to short mono clips, MFCC and log-mel features, classical models compared against a CRNN, and the result surfaced in a Streamlit dashboard.</p>
         <ul class="tags"><li>MFCC</li><li>CRNN</li><li>audio</li></ul>
         <p class="proj__links"><a href="https://github.com/Mahmoud-Mansour5/forest-threat-detection" target="_blank" rel="noopener">Repository ↗</a></p>
       </article>
@@ -720,7 +720,7 @@
       <article class="proj proj--lead">
         <p class="proj__kicker">Client work · Supabase</p>
         <h3 class="proj__title">ELGAZZAR Institutes</h3>
-        <p class="proj__text">The management system an institute runs on: a static JavaScript front end reading live from Supabase, with roles for admin, secretary and teacher across groups, branches, grade levels, subjects and students. I built it, I maintain it, and I loaded the real data — 14 teachers and the full timetable.</p>
+        <p class="proj__text">The management system an institute runs on: a static JavaScript front end reading live from Supabase, with roles for admin, secretary and teacher across groups, branches, grade levels, subjects and students. I built it, I maintain it, and I loaded the real data: the teachers, the groups and the full timetable.</p>
         <ul class="tags"><li>Supabase</li><li>JavaScript</li><li>roles</li></ul>
       </article>
 
@@ -826,7 +826,7 @@
       <article class="proj proj--lead">
         <p class="proj__kicker">IoT course · 2026</p>
         <h3 class="proj__title">The blind cane</h3>
-        <p class="proj__text">An ESP32-CAM on a cane. Press the button, the board takes a photo, Gemini Flash answers with one short Arabic sentence and the phone speaks it: 4 to 16 seconds end to end. Built, wired, budgeted, documented and defended with the hardware on the table.</p>
+        <p class="proj__text">An ESP32-CAM on a cane. Press the button, the board takes a photo, Gemini Flash answers with one short Arabic sentence and the phone speaks it a few seconds later. Built, wired, budgeted, documented and defended with the hardware on the table.</p>
         <ul class="tags"><li>ESP32-CAM</li><li>Gemini</li><li>TTS</li><li>Arabic</li></ul>
       </article>
 
