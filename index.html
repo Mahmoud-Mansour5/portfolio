@@ -580,48 +580,178 @@
   </div>
 
   <div class="sheet__scroll" data-sheet-scroll tabindex="-1" data-lenis-prevent>
-    <section class="room" data-room-panel="cv" aria-labelledby="roomCvTitle">
+    <section class="room room--project" data-room-panel="cv" aria-labelledby="roomCvTitle">
       <p class="room__num">01</p>
       <h2 class="room__title" id="roomCvTitle">Computer Vision</h2>
       <p class="room__lede">Images are unforgiving: either the model sees the defect or it doesn't. Most of what I do here is teaching a model that has only ever seen good products to notice the one that isn't.</p>
 
-      <article class="proj proj--lead">
-        <img class="proj__shot" src="proj-smartvision.jpg" alt="The SmartVision benchmark site: the hero and the category scores on VisA." width="1200" height="750" loading="lazy" decoding="async">
-        <p class="proj__kicker">Graduation project · 2026</p>
-        <h3 class="proj__title">SmartVision</h3>
-        <p class="proj__text">One-class quality inspection for industrial products. Twelve VisA categories and not a single defective image in training: DINOv2, PatchCore, AnomalyDINO, PaDiM and EfficientAD all run through one unified benchmark so the comparison means something. I own the DINOv2 baseline, the few-shot pilot and the harness, plus a coreset study on how small the memory bank can get before the detector starts to lose accuracy.</p>
-        <ul class="tags"><li>DINOv2</li><li>PatchCore</li><li>AnomalyDINO</li><li>PaDiM</li><li>EfficientAD</li></ul>
-        <p class="proj__links"><a href="https://smartvision-io.vercel.app/" target="_blank" rel="noopener">Live site ↗</a> · <a href="#smartvision" data-sheet-close>Read the project ↗</a></p>
+      <article class="proj proj--lead proj--page">
+        <div class="proj__top">
+          <div class="proj__head">
+            <p class="proj__kicker">Graduation project · 2026</p>
+            <h3 class="proj__title">SmartVision</h3>
+            <p class="proj__sub">One-class defect detection for industrial products</p>
+            <ul class="tags"><li>DINOv2</li><li>PatchCore</li><li>AnomalyDINO</li><li>PaDiM</li><li>EfficientAD</li></ul>
+            <p class="proj__links"><a href="https://smartvision-io.vercel.app/" target="_blank" rel="noopener">Live site ↗</a> · <a href="#smartvision" data-sheet-close>Read the project ↗</a></p>
+          </div>
+          <figure class="proj__fig">
+            <img class="proj__shot" src="proj-smartvision.jpg" alt="The SmartVision benchmark site: the hero and the category scores on VisA." width="1200" height="750" loading="eager" decoding="async">
+            <figcaption>The SmartVision benchmark site: the hero and the category scores on VisA.</figcaption>
+          </figure>
+        </div>
+        <div class="proj__body">
+          <section class="proj__block">
+            <h4>What it is</h4>
+            <p>A factory can rarely collect enough pictures of broken products to train a classifier, but it can always collect pictures of good ones. So the project flips the question: teach the model what normal looks like and let anything else light up. Twelve VisA categories, and not one defective image in training.</p>
+          </section>
+          <section class="proj__block">
+            <h4>What I did</h4>
+            <ul><li>Ran DINOv2, PatchCore, AnomalyDINO, PaDiM and EfficientAD through one unified benchmark, so the comparison between them means something.</li><li>Own the DINOv2 baseline, the few-shot pilot and the harness the other four run through.</li><li>Coreset study on how far the memory bank can shrink before accuracy drops.</li></ul>
+          </section>
+          <section class="proj__block">
+            <h4>Result</h4>
+            <dl class="proj__facts">
+              <div><dt>5</dt><dd>baselines on one VisA benchmark, 12 product categories</dd></div>
+              <div><dt>0</dt><dd>defective images used in training, for any of them</dd></div>
+              <div><dt>2,162</dt><dd>test images behind the comparison</dd></div>
+              <div><dt>105</dt><dd>completed benchmark runs behind the numbers</dd></div>
+            </dl>
+          </section>
+        </div>
       </article>
 
-      <article class="proj">
-        <p class="proj__kicker">Deep learning · 104 classes</p>
-        <h3 class="proj__title">Petals to the Metal</h3>
-        <p class="proj__text">104 classes and 16,465 images, with my own stratified 80/20 split of the training set and a separate test set. A CNN from scratch, a fine-tuned ResNet50, VGG16, GoogLeNet and a zero-shot Qwen-VL all ran on the same split, which is how you can tell what transfer learning actually buys.</p>
-        <ul class="tags"><li>ResNet50</li><li>VGG16</li><li>Qwen-VL</li><li>PyTorch</li></ul>
+      <article class="proj proj--lead proj--page">
+        <div class="proj__top">
+          <div class="proj__head">
+            <p class="proj__kicker">Deep learning · 104 classes</p>
+            <h3 class="proj__title">Petals to the Metal</h3>
+            <p class="proj__sub">Flower classification, five models on one split</p>
+            <ul class="tags"><li>ResNet50</li><li>VGG16</li><li>Qwen-VL</li><li>PyTorch</li></ul>
+          </div>
+          <figure class="proj__fig">
+            <img class="proj__shot" src="cover-petals.png" alt="A designed cover for Petals to the Metal: the petal rosette and the project name." width="1200" height="750" loading="eager" decoding="async">
+            <figcaption>Designed cover: the five models and the split they share.</figcaption>
+          </figure>
+        </div>
+        <div class="proj__body">
+          <section class="proj__block">
+            <h4>What it is</h4>
+            <p>The Petals to the Metal flower set, packed so every trained model sees the same pictures and the same evaluation code. 104 classes and 16,465 images, split once and reused.</p>
+          </section>
+          <section class="proj__block">
+            <h4>What I did</h4>
+            <ul><li>Built my own stratified 80/20 split of the 12,753 training images: 10,201 train, 2,552 validation, plus a separate 3,712-image test set.</li><li>Trained a CNN from scratch, a fine-tuned ResNet50, VGG16 and GoogLeNet on that same split, and ran a zero-shot Qwen-VL over it, so the comparison between them means something.</li><li>Wrote the evaluation code every model runs through, so the scores are comparable.</li></ul>
+          </section>
+          <section class="proj__block">
+            <h4>Result</h4>
+            <dl class="proj__facts">
+              <div><dt>104</dt><dd>classes in the dataset</dd></div>
+              <div><dt>16,465</dt><dd>images, split 12,753 train and 3,712 test</dd></div>
+              <div><dt>5</dt><dd>models on the same split</dd></div>
+              <div><dt>80/20</dt><dd>stratified split of the training images</dd></div>
+            </dl>
+          </section>
+        </div>
       </article>
 
-      <article class="proj">
-        <p class="proj__kicker">Sign language · CNN</p>
-        <h3 class="proj__title">ArSL-Net</h3>
-        <p class="proj__text">The 28 letters of the Arabic alphabet, read from hand images. A four-block CNN with 8.9M parameters on 4,651 training images, after I rewrote the YOLO-format dataset into train, validation and test folders.</p>
-        <ul class="tags"><li>CNN</li><li>BatchNorm</li><li>128×128</li></ul>
-        <p class="proj__links"><a href="https://github.com/Mahmoud-Mansour5/Arabic-Sign-Language-CNN-Recognition" target="_blank" rel="noopener">Repository ↗</a></p>
+      <article class="proj proj--lead proj--page">
+        <div class="proj__top">
+          <div class="proj__head">
+            <p class="proj__kicker">Sign language · CNN</p>
+            <h3 class="proj__title">ArSL-Net</h3>
+            <p class="proj__sub">The 28 letters of the Arabic alphabet, read from hand images</p>
+            <ul class="tags"><li>CNN</li><li>BatchNorm</li><li>128×128</li></ul>
+            <p class="proj__links"><a href="https://github.com/Mahmoud-Mansour5/Arabic-Sign-Language-CNN-Recognition" target="_blank" rel="noopener">Repository ↗</a></p>
+          </div>
+          <figure class="proj__fig">
+            <img class="proj__shot" src="cover-arsl.png" alt="A designed cover for ArSL-Net: a grid of letter tiles, three of them lit." width="1200" height="750" loading="eager" decoding="async">
+            <figcaption>Designed cover: the 28-way output of a four-block CNN.</figcaption>
+          </figure>
+        </div>
+        <div class="proj__body">
+          <section class="proj__block">
+            <h4>What it is</h4>
+            <p>A classifier that reads a hand image and names one of the 28 static characters of the Arabic alphabet.</p>
+          </section>
+          <section class="proj__block">
+            <h4>What I did</h4>
+            <ul><li>Rewrote the YOLO-format dataset into train, validation and test folders so a classifier could use it.</li><li>Built the four-block CNN: filters from 32 to 256, dropout at 0.5 and 0.3, a dense head of 512 and 256, ending in a 28-way softmax.</li><li>8,921,052 parameters in total, 8,918,556 of them trainable.</li></ul>
+          </section>
+          <section class="proj__block">
+            <h4>Result</h4>
+            <dl class="proj__facts">
+              <div><dt>28</dt><dd>Arabic characters classified</dd></div>
+              <div><dt>4,651</dt><dd>training images, with 870 validation and 290 test</dd></div>
+              <div><dt>8.9M</dt><dd>parameters, 8,918,556 of them trainable</dd></div>
+              <div><dt>4</dt><dd>convolutional blocks</dd></div>
+            </dl>
+          </section>
+        </div>
       </article>
 
-      <article class="proj">
-        <p class="proj__kicker">Optimisation · medical imaging</p>
-        <h3 class="proj__title">Medical image registration with PSO</h3>
-        <p class="proj__text">Aligning two medical images by searching rotation, translation and scale with particle swarm optimisation, scored on SSIM, MSE, NCC and mutual information. A desktop app that shows the difference map and the convergence curve and prints the metrics.</p>
-        <ul class="tags"><li>OpenCV</li><li>PSO</li><li>PyQt5</li><li>SSIM</li></ul>
-        <p class="proj__links"><a href="https://github.com/Mahmoud-Mansour5/image_registration_By-pso-" target="_blank" rel="noopener">Repository ↗</a></p>
+      <article class="proj proj--lead proj--page">
+        <div class="proj__top">
+          <div class="proj__head">
+            <p class="proj__kicker">Optimisation · medical imaging</p>
+            <h3 class="proj__title">Medical image registration with PSO</h3>
+            <p class="proj__sub">Lining up two medical images by searching the space of transforms</p>
+            <ul class="tags"><li>OpenCV</li><li>PSO</li><li>PyQt5</li><li>SSIM</li></ul>
+            <p class="proj__links"><a href="https://github.com/Mahmoud-Mansour5/image_registration_By-pso-" target="_blank" rel="noopener">Repository ↗</a></p>
+          </div>
+          <figure class="proj__fig">
+            <img class="proj__shot" src="cover-pso.png" alt="A designed cover: two image frames sliding into alignment." width="1200" height="750" loading="eager" decoding="async">
+            <figcaption>Designed cover: two images sliding into alignment, scored at every step.</figcaption>
+          </figure>
+        </div>
+        <div class="proj__body">
+          <section class="proj__block">
+            <h4>What it is</h4>
+            <p>Two medical images of the same anatomy, taken at a different angle or a different time. The app searches rotation, translation and scale until they line up.</p>
+          </section>
+          <section class="proj__block">
+            <h4>What I did</h4>
+            <ul><li>Wrote the particle swarm search over rotation, translation and scale, instead of a gradient descent.</li><li>Scored every candidate transform on SSIM, MSE, NCC and mutual information.</li><li>Built the desktop app that shows the difference map, the convergence curve and the metrics side by side.</li></ul>
+          </section>
+          <section class="proj__block">
+            <h4>Result</h4>
+            <dl class="proj__facts">
+              <div><dt>4</dt><dd>metrics scored on every candidate: SSIM, MSE, NCC, mutual information</dd></div>
+              <div><dt>3</dt><dd>transform axes searched: rotation, translation, scale</dd></div>
+            </dl>
+          </section>
+        </div>
       </article>
 
-      <article class="proj">
-        <p class="proj__kicker">NLP course · VLM pilot</p>
-        <h3 class="proj__title">VisualInspect AI</h3>
-        <p class="proj__text">A chatbot that takes a defective product photo and a good reference and explains what changed between them. Built with the team as the pilot for SmartVision's explanation layer, because none of us had worked with a vision-language model before.</p>
-        <ul class="tags"><li>VLM</li><li>VisA</li><li>chatbot</li></ul>
+      <article class="proj proj--lead proj--page">
+        <div class="proj__top">
+          <div class="proj__head">
+            <p class="proj__kicker">NLP course · VLM pilot</p>
+            <h3 class="proj__title">VisualInspect AI</h3>
+            <p class="proj__sub">A chatbot that explains what changed between two product photos</p>
+            <ul class="tags"><li>VLM</li><li>VisA</li><li>chatbot</li></ul>
+          </div>
+          <figure class="proj__fig">
+            <img class="proj__shot" src="cover-visualinspect.png" alt="A designed cover: a defective photo beside a good reference." width="1200" height="750" loading="eager" decoding="async">
+            <figcaption>Designed cover: a defective photo, a good reference, one explanation.</figcaption>
+          </figure>
+        </div>
+        <div class="proj__body">
+          <section class="proj__block">
+            <h4>What it is</h4>
+            <p>Give it a defective product photo and a good reference, and it explains in words what changed between them. Built with the team as the pilot for SmartVision's explanation layer.</p>
+          </section>
+          <section class="proj__block">
+            <h4>What I did</h4>
+            <ul><li>Built it with the team, as our first piece of work with a vision-language model.</li><li>Grounded the explanation in VisA product pairs, the same images the detector was trained on.</li></ul>
+          </section>
+          <section class="proj__block">
+            <h4>Result</h4>
+            <dl class="proj__facts">
+              <div><dt>2</dt><dd>photos per answer: the defective product and a good reference</dd></div>
+              <div><dt>1</dt><dd>explanation layer, kept separate from the detector so it never overrides it</dd></div>
+            </dl>
+          </section>
+        </div>
       </article>
 
     </section>
