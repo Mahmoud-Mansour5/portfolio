@@ -555,7 +555,6 @@
       <ul class="contact__links">
         <li><a href="https://www.linkedin.com/in/mahmoud-mansour5" target="_blank" rel="noopener">LinkedIn ↗</a></li>
         <li><a href="https://github.com/Mahmoud-Mansour5" target="_blank" rel="noopener">GitHub ↗</a></li>
-        <li><a href="https://mahmoud-mansour5.github.io/Mahoud-Mansour-Portfolio/" target="_blank" rel="noopener">Old portfolio ↗</a></li>
       </ul>
     </div>
   </section>
@@ -580,19 +579,45 @@
     <button class="sheet__close" type="button" data-sheet-close aria-label="Close">✕</button>
   </div>
 
-  <div class="sheet__scroll" data-sheet-scroll data-lenis-prevent tabindex="-1">
-    <section class="room" data-room-panel="cv" aria-labelledby="roomCvTitle">
+  <div class="sheet__scroll" data-sheet-scroll tabindex="-1" data-lenis-prevent>
+    <section class="room room--project" data-room-panel="cv" aria-labelledby="roomCvTitle">
       <p class="room__num">01</p>
       <h2 class="room__title" id="roomCvTitle">Computer Vision</h2>
       <p class="room__lede">Images are unforgiving: either the model sees the defect or it doesn't. Most of what I do here is teaching a model that has only ever seen good products to notice the one that isn't.</p>
 
-      <article class="proj proj--lead">
-        <img class="proj__shot" src="proj-smartvision.jpg" alt="The SmartVision benchmark site: the hero and the category scores on VisA." width="1200" height="750" loading="lazy" decoding="async">
-        <p class="proj__kicker">Graduation project · 2026</p>
-        <h3 class="proj__title">SmartVision</h3>
-        <p class="proj__text">One-class quality inspection for industrial products. Twelve VisA categories and not a single defective image in training: DINOv2, PatchCore, AnomalyDINO, PaDiM and EfficientAD all run through one unified benchmark so the comparison means something. I own the DINOv2 baseline, the few-shot pilot and the harness, plus a coreset study that showed keeping 10% of the memory bank costs 0.005 AU-PRO.</p>
-        <ul class="tags"><li>DINOv2</li><li>PatchCore</li><li>AnomalyDINO</li><li>PaDiM</li><li>EfficientAD</li></ul>
-        <p class="proj__links"><a href="https://smartvision-io.vercel.app/" target="_blank" rel="noopener">Live site ↗</a> · <a href="#smartvision" data-sheet-close>Read the project ↗</a></p>
+      <article class="proj proj--lead proj--page">
+        <div class="proj__top">
+          <div class="proj__head">
+            <p class="proj__kicker">Graduation project · 2026</p>
+            <h3 class="proj__title">SmartVision</h3>
+            <p class="proj__sub">One-class defect detection for industrial products</p>
+            <ul class="tags"><li>DINOv2</li><li>PatchCore</li><li>AnomalyDINO</li><li>PaDiM</li><li>EfficientAD</li></ul>
+            <p class="proj__links"><a href="https://smartvision-io.vercel.app/" target="_blank" rel="noopener">Live site ↗</a> · <a href="#smartvision" data-sheet-close>Read the project ↗</a></p>
+          </div>
+          <figure class="proj__fig">
+            <img class="proj__shot" src="proj-smartvision.jpg" alt="The SmartVision benchmark site: the hero and the category scores on VisA." width="1200" height="750" loading="eager" decoding="async">
+            <figcaption>The SmartVision benchmark site: the hero and the category scores on VisA.</figcaption>
+          </figure>
+        </div>
+        <div class="proj__body">
+          <section class="proj__block">
+            <h4>What it is</h4>
+            <p>A factory can rarely collect enough pictures of broken products to train a classifier, but it can always collect pictures of good ones. So the project flips the question: teach the model what normal looks like and let anything else light up. Twelve VisA categories, and not one defective image in training.</p>
+          </section>
+          <section class="proj__block">
+            <h4>What I did</h4>
+            <ul><li>Ran DINOv2, PatchCore, AnomalyDINO, PaDiM and EfficientAD through one unified benchmark, so the comparison between them means something.</li><li>Own the DINOv2 baseline, the few-shot pilot and the harness the other four run through.</li><li>Coreset study on the memory bank: keeping 10% of it costs 0.005 AU-PRO.</li></ul>
+          </section>
+          <section class="proj__block">
+            <h4>Result</h4>
+            <dl class="proj__facts">
+              <div><dt>5</dt><dd>baselines on one VisA benchmark, 12 product categories</dd></div>
+              <div><dt>0</dt><dd>defective images used in training, for any of them</dd></div>
+              <div><dt>K = 1–20</dt><dd>reference images enough to onboard a brand-new product</dd></div>
+              <div><dt>0.005</dt><dd>AU-PRO paid for keeping only 10% of the memory bank</dd></div>
+            </dl>
+          </section>
+        </div>
       </article>
 
       <article class="proj">
