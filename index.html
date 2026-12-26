@@ -756,33 +756,110 @@
 
     </section>
 
-    <section class="room" data-room-panel="nlp" aria-labelledby="roomNlpTitle">
+    <section class="room room--project" data-room-panel="nlp" aria-labelledby="roomNlpTitle">
       <p class="room__num">02</p>
       <h2 class="room__title" id="roomNlpTitle">Arabic NLP</h2>
       <p class="room__lede">Arabic breaks most text pipelines before they start: dialects, diacritics, and a vocabulary the tokenizers were never built for. These are the projects where I stopped treating it as English with different letters.</p>
 
-      <article class="proj proj--lead">
-        <p class="proj__kicker">NLP course · 2026</p>
-        <h3 class="proj__title">XDailyDialog: dialogue generation in two languages</h3>
-        <p class="proj__text">Six dialogue models, three architectures in each of English and Italian: seq2seq, a Transformer trained from scratch, and a fine-tuned mT5, all on XDailyDialog. mT5 had the lowest test perplexity in both languages, 15.50 English and 17.61 Italian, while the Transformer trained from scratch took the best BLEU in both. Shipped with a live demo and the dataset on Kaggle.</p>
-        <ul class="tags"><li>mT5</li><li>Transformer</li><li>seq2seq</li><li>Hugging Face</li></ul>
-        <p class="proj__links"><a href="https://huggingface.co/spaces/Mahmoud5Mansour/nlp-dialogue-demo" target="_blank" rel="noopener">Live demo ↗</a> · <a href="https://github.com/Mahmoud-Mansour5/xdailydialog-multilingual-dialogue-generation" target="_blank" rel="noopener">Repository ↗</a></p>
+      <article class="proj proj--lead proj--page">
+        <div class="proj__top">
+          <div class="proj__head">
+            <p class="proj__kicker">NLP course · 2026</p>
+            <h3 class="proj__title">XDailyDialog: dialogue generation in two languages</h3>
+            <p class="proj__sub">Six dialogue models, two languages, one split</p>
+            <ul class="tags"><li>mT5</li><li>Transformer</li><li>seq2seq</li><li>Hugging Face</li></ul>
+            <p class="proj__links"><a href="https://huggingface.co/spaces/Mahmoud5Mansour/nlp-dialogue-demo" target="_blank" rel="noopener">Live demo ↗</a> · <a href="https://github.com/Mahmoud-Mansour5/xdailydialog-multilingual-dialogue-generation" target="_blank" rel="noopener">Repository ↗</a></p>
+          </div>
+          <figure class="proj__fig">
+            <img class="proj__shot" src="cover-xdaily.png" alt="A designed cover for XDailyDialog: two speech bubbles, one marked EN and one IT." width="1200" height="750" loading="eager" decoding="async">
+            <figcaption>Designed cover: the same conversation generated in English and Italian.</figcaption>
+          </figure>
+        </div>
+        <div class="proj__body">
+          <section class="proj__block">
+            <h4>What it is</h4>
+            <p>Dialogue generation on XDailyDialog, done twice over: three architectures in English and the same three in Italian. Seq2seq, a Transformer trained from scratch, and a fine-tuned mT5, each scored on the same test split so the architectures can be compared and so can the languages.</p>
+          </section>
+          <section class="proj__block">
+            <h4>What I did</h4>
+            <ul><li>Trained all six models myself and kept the preprocessing and the evaluation identical across them, so a difference in the table is a difference in the model.</li><li>Read the results per language: mT5 had the lowest test perplexity in both, 15.50 English and 17.61 Italian.</li><li>Shipped the live demo on Hugging Face Spaces and published the dataset on Kaggle.</li></ul>
+          </section>
+          <section class="proj__block">
+            <h4>Result</h4>
+            <dl class="proj__facts">
+              <div><dt>6</dt><dd>dialogue models: three architectures in each of two languages</dd></div>
+              <div><dt>15.50</dt><dd>mT5 test perplexity, English, the lowest of the three</dd></div>
+              <div><dt>17.61</dt><dd>mT5 test perplexity, Italian, the lowest of the three</dd></div>
+            </dl>
+          </section>
+        </div>
       </article>
 
-      <article class="proj">
-        <p class="proj__kicker">Arabic NLP · fake news</p>
-        <h3 class="proj__title">TruthLens</h3>
-        <p class="proj__text">Arabic fake-news detection across five models, from TF-IDF with a linear SVM through a Bi-LSTM to a fine-tuned AraBERT, all on the same normalised text and the same split, served in a Streamlit app that shows each model's verdict rather than hiding them behind one number.</p>
-        <ul class="tags"><li>AraBERT</li><li>Bi-LSTM</li><li>TF-IDF</li><li>Streamlit</li></ul>
-        <p class="proj__links"><a href="https://github.com/Mahmoud-Mansour5/Arabic_Fake_News_Detector" target="_blank" rel="noopener">Repository ↗</a></p>
+      <article class="proj proj--lead proj--page">
+        <div class="proj__top">
+          <div class="proj__head">
+            <p class="proj__kicker">Arabic NLP · fake news</p>
+            <h3 class="proj__title">TruthLens</h3>
+            <p class="proj__sub">Five models judge the same Arabic text</p>
+            <ul class="tags"><li>AraBERT</li><li>Bi-LSTM</li><li>TF-IDF</li><li>Streamlit</li></ul>
+            <p class="proj__links"><a href="https://github.com/Mahmoud-Mansour5/Arabic_Fake_News_Detector" target="_blank" rel="noopener">Repository ↗</a></p>
+          </div>
+          <figure class="proj__fig">
+            <img class="proj__shot" src="cover-truthlens.png" alt="A designed cover for TruthLens: an Arabic document under a magnifier with a tick inside the lens." width="1200" height="750" loading="eager" decoding="async">
+            <figcaption>Designed cover: one document, five models, one verdict.</figcaption>
+          </figure>
+        </div>
+        <div class="proj__body">
+          <section class="proj__block">
+            <h4>What it is</h4>
+            <p>Arabic fake-news detection where the models are not hidden behind a single score. Classical machine learning, a Bi-LSTM and a fine-tuned AraBERT all read the same normalised Arabic text, and a hybrid mode runs them together and returns a consensus verdict.</p>
+          </section>
+          <section class="proj__block">
+            <h4>What I did</h4>
+            <ul><li>Built the Arabic pipeline the models share: cleaning, normalisation, stopword removal and ISRI stemming, so every model sees the same text.</li><li>Trained five models across the three families and put them behind one Streamlit app that shows each model's verdict.</li><li>Wrote the hybrid mode that runs all of them and reports what they agree on.</li></ul>
+          </section>
+          <section class="proj__block">
+            <h4>Result</h4>
+            <dl class="proj__facts">
+              <div><dt>5</dt><dd>models behind one verdict, from TF-IDF to AraBERT</dd></div>
+              <div><dt>3</dt><dd>model families: classical, deep learning, transformer</dd></div>
+              <div><dt>1</dt><dd>Arabic pipeline shared by all of them</dd></div>
+            </dl>
+          </section>
+        </div>
       </article>
 
-      <article class="proj">
-        <p class="proj__kicker">Classical NLP · Flask</p>
-        <h3 class="proj__title">Review sentiment, Arabic and English</h3>
-        <p class="proj__text">Sentiment for movie reviews in both languages: a Naive Bayes classifier trained on 50,000 reviews, Arabic input auto-translated before scoring, wrapped in a Flask page that scores a review in the browser.</p>
-        <ul class="tags"><li>Naive Bayes</li><li>Flask</li><li>translation</li></ul>
-        <p class="proj__links"><a href="https://github.com/Mahmoud-Mansour5/Sentiment-Analysis-from-movie-review" target="_blank" rel="noopener">Repository ↗</a></p>
+      <article class="proj proj--lead proj--page">
+        <div class="proj__top">
+          <div class="proj__head">
+            <p class="proj__kicker">Classical NLP · Flask</p>
+            <h3 class="proj__title">Review sentiment, Arabic and English</h3>
+            <p class="proj__sub">Positive or negative, in Arabic or English</p>
+            <ul class="tags"><li>Naive Bayes</li><li>Flask</li><li>translation</li></ul>
+            <p class="proj__links"><a href="https://github.com/Mahmoud-Mansour5/Sentiment-Analysis-from-movie-review" target="_blank" rel="noopener">Repository ↗</a></p>
+          </div>
+          <figure class="proj__fig">
+            <img class="proj__shot" src="cover-sentiment.png" alt="A designed cover for the sentiment analyser: one bar split into a positive half and a negative half, with an English and an Arabic phrase." width="1200" height="750" loading="eager" decoding="async">
+            <figcaption>Designed cover: one review, two languages, one call.</figcaption>
+          </figure>
+        </div>
+        <div class="proj__body">
+          <section class="proj__block">
+            <h4>What it is</h4>
+            <p>A review goes in, positive or negative comes out, in either language. Arabic is translated before it is scored, so one Naive Bayes classifier trained on 50,000 movie reviews handles both.</p>
+          </section>
+          <section class="proj__block">
+            <h4>What I did</h4>
+            <ul><li>Trained the classifier on 50,000 reviews and kept the preprocessing in one place for both languages.</li><li>Wired the Arabic-to-English translation in front of the model so an Arabic review is scored by the same classifier.</li><li>Built the Flask page that scores a review as it is typed.</li></ul>
+          </section>
+          <section class="proj__block">
+            <h4>Result</h4>
+            <dl class="proj__facts">
+              <div><dt>50,000</dt><dd>reviews behind the classifier</dd></div>
+              <div><dt>2</dt><dd>languages scored by one model</dd></div>
+            </dl>
+          </section>
+        </div>
       </article>
 
     </section>
