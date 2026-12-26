@@ -539,7 +539,10 @@ html[data-mode="dark"] .doors__row > li:nth-child(5) .door { --door: #005051; --
 }
 .sheet__back:hover, .sheet__close:hover { color: var(--ink); }
 .sheet__label { justify-self: center; font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
-.sheet__scroll { overflow-y: auto; overscroll-behavior: contain; padding-block: 2rem 4rem; }
+.sheet__scroll {
+  overflow-y: auto; overscroll-behavior: contain; padding-block: 2rem 4rem;
+  -webkit-overflow-scrolling: touch; touch-action: pan-y;
+}
 .sheet__scroll:focus { outline: none; }
 
 .room { display: none; width: min(100% - (var(--gut) * 2), 52rem); margin-inline: auto; }
