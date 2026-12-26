@@ -1304,37 +1304,137 @@
 
     </section>
 
-    <section class="room" data-room-panel="iot" aria-labelledby="roomIotTitle">
+    <section class="room room--project" data-room-panel="iot" aria-labelledby="roomIotTitle">
       <p class="room__num">05</p>
       <h2 class="room__title" id="roomIotTitle">Embedded & IoT</h2>
       <p class="room__lede">Boards, sensors and the parts that bite: power budgets, timing, and hardware that fails differently every time you touch it.</p>
 
-      <article class="proj proj--lead">
-        <p class="proj__kicker">IoT course · 2026</p>
-        <h3 class="proj__title">The blind cane</h3>
-        <p class="proj__text">An ESP32-CAM on a cane. Press the button, the board takes a photo, Gemini Flash answers with one short Arabic sentence and the phone speaks it a few seconds later. Built, wired, budgeted, documented and defended with the hardware on the table.</p>
-        <ul class="tags"><li>ESP32-CAM</li><li>Gemini</li><li>TTS</li><li>Arabic</li></ul>
+      <article class="proj proj--lead proj--page">
+        <div class="proj__top">
+          <div class="proj__head">
+            <p class="proj__kicker">IoT course · 2026</p>
+            <h3 class="proj__title">The blind cane</h3>
+            <p class="proj__sub">A cane that describes the pavement in Arabic</p>
+            <ul class="tags"><li>ESP32-CAM</li><li>Gemini</li><li>TTS</li><li>Arabic</li></ul>
+          </div>
+          <figure class="proj__fig">
+            <img class="proj__shot" src="cover-cane.png" alt="A designed cover for the blind cane: a cane outline with a camera node and a spoken line." width="1200" height="750" loading="eager" decoding="async">
+            <figcaption>Designed cover: the button, the photo, one sentence spoken back.</figcaption>
+          </figure>
+        </div>
+        <div class="proj__body">
+          <section class="proj__block">
+            <h4>What it is</h4>
+            <p>An ESP32-CAM on a cane. Press the button, the board takes a photo, Gemini Flash answers with one short Arabic sentence, and the phone speaks it a few seconds later. The point was not the model, it was making the whole chain work on a battery, in a hand.</p>
+          </section>
+          <section class="proj__block">
+            <h4>What I did</h4>
+            <ul><li>Built and wired the device, and did the power budget rather than assuming the board would last.</li><li>Wrote the chain from the button press through the capture, the model call and the spoken reply.</li><li>Documented it and defended it with the hardware on the table.</li></ul>
+          </section>
+          <section class="proj__block">
+            <h4>Result</h4>
+            <dl class="proj__facts">
+              <div><dt>1</dt><dd>button, one photo, one sentence spoken back</dd></div>
+              <div><dt>ESP32-CAM</dt><dd>the board, with its own power budget</dd></div>
+            </dl>
+          </section>
+        </div>
       </article>
 
-      <article class="proj">
-        <p class="proj__kicker">Lab work</p>
-        <h3 class="proj__title">Switch monitor over the web</h3>
-        <p class="proj__text">Two switches read by an ESP32 and published to a web page over server-sent events, with a Telegram message the moment both go high.</p>
-        <ul class="tags"><li>ESP32</li><li>SSE</li><li>Telegram</li></ul>
+      <article class="proj proj--lead proj--page">
+        <div class="proj__top">
+          <div class="proj__head">
+            <p class="proj__kicker">Lab work</p>
+            <h3 class="proj__title">Switch monitor over the web</h3>
+            <p class="proj__sub">Two switches, one live web page</p>
+            <ul class="tags"><li>ESP32</li><li>SSE</li><li>Telegram</li></ul>
+          </div>
+          <figure class="proj__fig">
+            <img class="proj__shot" src="cover-switch.png" alt="A designed cover for the switch monitor: two switch toggles feeding a live page." width="1200" height="750" loading="eager" decoding="async">
+            <figcaption>Designed cover: the switches, the page that follows them, the alert when both close.</figcaption>
+          </figure>
+        </div>
+        <div class="proj__body">
+          <section class="proj__block">
+            <h4>What it is</h4>
+            <p>Two switches read by an ESP32 and published to a web page over server-sent events, so the page follows the hardware without polling. When both go high, a Telegram message arrives.</p>
+          </section>
+          <section class="proj__block">
+            <h4>What I did</h4>
+            <ul><li>Read both switches on the ESP32 and published the state over server-sent events.</li><li>Built the page that follows the stream instead of refreshing.</li><li>Wired the both-high condition to a Telegram message.</li></ul>
+          </section>
+          <section class="proj__block">
+            <h4>Result</h4>
+            <dl class="proj__facts">
+              <div><dt>2</dt><dd>switches on one board</dd></div>
+              <div><dt>1</dt><dd>alert, sent when both are high</dd></div>
+            </dl>
+          </section>
+        </div>
       </article>
 
-      <article class="proj">
-        <p class="proj__kicker">Lab work</p>
-        <h3 class="proj__title">Two boards, no router</h3>
-        <p class="proj__text">A switch on one ESP32 toggles the LED on another over ESP-NOW's short-range radio, with nothing in between.</p>
-        <ul class="tags"><li>ESP-NOW</li><li>GPIO</li></ul>
+      <article class="proj proj--lead proj--page">
+        <div class="proj__top">
+          <div class="proj__head">
+            <p class="proj__kicker">Lab work</p>
+            <h3 class="proj__title">Two boards, no router</h3>
+            <p class="proj__sub">One board talks to the other, no router</p>
+            <ul class="tags"><li>ESP-NOW</li><li>GPIO</li></ul>
+          </div>
+          <figure class="proj__fig">
+            <img class="proj__shot" src="cover-espnow.png" alt="A designed cover for ESP-NOW: two boards linked by a short radio hop with no router in between." width="1200" height="750" loading="eager" decoding="async">
+            <figcaption>Designed cover: the hop between the boards, with nothing in the middle.</figcaption>
+          </figure>
+        </div>
+        <div class="proj__body">
+          <section class="proj__block">
+            <h4>What it is</h4>
+            <p>A switch on one ESP32 toggles the LED on another over ESP-NOW, the short-range radio that needs no router and no access point. Two boards, a channel, and nothing in between.</p>
+          </section>
+          <section class="proj__block">
+            <h4>What I did</h4>
+            <ul><li>Set up ESP-NOW on both boards so they talk directly, without a network in between.</li><li>Wired the switch on one to the LED on the other and handled the pairing.</li></ul>
+          </section>
+          <section class="proj__block">
+            <h4>Result</h4>
+            <dl class="proj__facts">
+              <div><dt>2</dt><dd>boards, paired directly</dd></div>
+              <div><dt>0</dt><dd>routers or access points in the path</dd></div>
+            </dl>
+          </section>
+        </div>
       </article>
 
-      <article class="proj">
-        <p class="proj__kicker">Team build · IoT course</p>
-        <h3 class="proj__title">Self-parking car</h3>
-        <p class="proj__text">A team's self-parking car that I helped build: the part list and the wiring (2WD chassis, L298N driver, LM2596 buck converter, ultrasonic sensors), then Arabic voice control — browser speech recognition in ar-EG sending commands to the car's ESP32 over WiFi.</p>
-        <ul class="tags"><li>ESP32</li><li>L298N</li><li>Web Speech</li><li>WiFi</li></ul>
+      <article class="proj proj--lead proj--page">
+        <div class="proj__top">
+          <div class="proj__head">
+            <p class="proj__kicker">Team build · IoT course</p>
+            <h3 class="proj__title">Self-parking car</h3>
+            <p class="proj__sub">A team's car, wired and voice-controlled in Arabic</p>
+            <ul class="tags"><li>ESP32</li><li>L298N</li><li>Web Speech</li><li>WiFi</li></ul>
+          </div>
+          <figure class="proj__fig">
+            <img class="proj__shot" src="cover-carpark.png" alt="A designed cover for the self-parking car: a car outline with sensor arcs and a spoken command." width="1200" height="750" loading="eager" decoding="async">
+            <figcaption>Designed cover: the car, its sensors, and a command spoken in Arabic.</figcaption>
+          </figure>
+        </div>
+        <div class="proj__body">
+          <section class="proj__block">
+            <h4>What it is</h4>
+            <p>A team's self-parking car that I helped build. My part was the part list and the wiring (2WD chassis, L298N driver, LM2596 buck converter, ultrasonic sensors), then Arabic voice control: browser speech recognition in ar-EG sending commands to the car's ESP32 over WiFi.</p>
+          </section>
+          <section class="proj__block">
+            <h4>What I did</h4>
+            <ul><li>Put together the part list and the wiring: chassis, motor driver, buck converter and ultrasonic sensors.</li><li>Built the Arabic voice control: browser speech recognition in ar-EG, commands sent to the board over WiFi.</li><li>Built it as a team, on the IoT course.</li></ul>
+          </section>
+          <section class="proj__block">
+            <h4>Result</h4>
+            <dl class="proj__facts">
+              <div><dt>4</dt><dd>sensors on the car for parking</dd></div>
+              <div><dt>ar-EG</dt><dd>the Arabic the voice control listens for</dd></div>
+            </dl>
+          </section>
+        </div>
       </article>
 
     </section>
