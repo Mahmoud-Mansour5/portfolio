@@ -835,3 +835,62 @@ html[data-mode="dark"] .hero__print::before {
 }
 
 /* crop only: no masking, the photo simply ends below his hands */
+
+/* ==========================================================================
+   Phone pass. Everything here applies below 720px only; tablet and desktop
+   are untouched. Three fixes: a readable type floor, 44px tap targets, and
+   two things that were simply wrong at phone width.
+   ========================================================================== */
+@media (max-width: 719px) {
+  /* 1. Type floor. The small uppercase labels were rendering at 9.9-11.8px,
+        which is below what a phone screen can read. 12.2px minimum. */
+  .eyebrow,
+  .arch__cat, .arch__year,
+  .specimen__label, .specimen__count,
+  .proj__kicker,
+  .hero__status, .hero__scroll,
+  .story__chapter, .story__when,
+  .foot__mid,
+  .flow__label,
+  .sheet__label { font-size: .76rem; letter-spacing: .1em; }
+
+  .specimen__foot,
+  .door__cap,
+  .story__where,
+  .sv__facts dd { font-size: .9rem; }
+
+  .room__num,
+  .tags li,
+  .foot span,
+  .foot a { font-size: .8rem; }
+
+  /* 2. Tap targets. 44px minimum. The hit areas grow with a transparent
+        overlay so no line of the layout moves. */
+  .bar__mark,
+  .arch__name a,
+  .hero__scroll,
+  .foot a,
+  .sheet__back,
+  .sheet__close { position: relative; }
+
+  .bar__mark::after,
+  .arch__name a::after,
+  .hero__scroll::after,
+  .foot a::after,
+  .sheet__back::after,
+  .sheet__close::after { content: ''; position: absolute; inset: -.8rem -.5rem; }
+
+  .lamp { width: 2.75rem; height: 2.75rem; }
+
+  /* 3. The vertical "Alexandria, 2026" caption sat on top of the suit at
+        phone width and could not be read. */
+  .hero__cap { display: none; }
+
+  /* 4. Story entries sat at .45 opacity until they scrolled active, which
+        left the next paragraph too faint to read. */
+  .story__item { opacity: .66; }
+
+  /* 5. The room sheet is a fixed overlay; give it the phone's own height so
+        the last line of a room is not hidden behind the browser toolbar. */
+  .sheet { height: 100dvh; }
+}
