@@ -704,10 +704,10 @@ html[data-mode="dark"] {
 /* --- paper grain, keeps the flat cream from looking like a wireframe --- */
 body::after {
   content: ''; position: fixed; inset: 0; z-index: 2; pointer-events: none;
-  opacity: .5; mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23g)' opacity='.09'/%3E%3C/svg%3E");
+  opacity: .055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23g)'/%3E%3C/svg%3E");
 }
-html[data-mode="dark"] body::after { mix-blend-mode: screen; opacity: .34; }
+html[data-mode="dark"] body::after { opacity: .04; filter: invert(1); }
 
 /* --- doors: colour carries the weight --- */
 .door__frame {
