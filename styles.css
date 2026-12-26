@@ -311,16 +311,16 @@ html[data-mode="dark"] .hero__print img {
 /* ---------- doors ---------- */
 .doors { padding-block: 4.5rem 1rem; }
 .doors__row { display: grid; gap: .9rem; }
-.doors__row > li:nth-child(1) .door { --door: #22304a; --door-2: #2d4062; }
-.doors__row > li:nth-child(2) .door { --door: #4a3540; --door-2: #5b4350; }
-.doors__row > li:nth-child(3) .door { --door: #7a8670; --door-2: #8d9a82; }
-.doors__row > li:nth-child(4) .door { --door: #a4552c; --door-2: #b8663a; }
-.doors__row > li:nth-child(5) .door { --door: #262523; --door-2: #35332f; }
-html[data-mode="dark"] .doors__row > li:nth-child(1) .door { --door: #1c2840; --door-2: #24334f; }
-html[data-mode="dark"] .doors__row > li:nth-child(2) .door { --door: #3f2d37; --door-2: #4c3742; }
-html[data-mode="dark"] .doors__row > li:nth-child(3) .door { --door: #66705d; --door-2: #79856f; }
-html[data-mode="dark"] .doors__row > li:nth-child(4) .door { --door: #8c4826; --door-2: #a0552d; }
-html[data-mode="dark"] .doors__row > li:nth-child(5) .door { --door: #201f1d; --door-2: #2d2b28; }
+.doors__row > li:nth-child(1) .door { --door: #345188; --door-2: #456298; }
+.doors__row > li:nth-child(2) .door { --door: #703d6c; --door-2: #814f7c; }
+.doors__row > li:nth-child(3) .door { --door: #355f26; --door-2: #487039; }
+.doors__row > li:nth-child(4) .door { --door: #803d0e; --door-2: #915028; }
+.doors__row > li:nth-child(5) .door { --door: #006262; --door-2: #007273; }
+html[data-mode="dark"] .doors__row > li:nth-child(1) .door { --door: #264173; --door-2: #375283; }
+html[data-mode="dark"] .doors__row > li:nth-child(2) .door { --door: #5d2e5a; --door-2: #6d3f6a; }
+html[data-mode="dark"] .doors__row > li:nth-child(3) .door { --door: #274d18; --door-2: #395e2c; }
+html[data-mode="dark"] .doors__row > li:nth-child(4) .door { --door: #6c2e00; --door-2: #7c401a; }
+html[data-mode="dark"] .doors__row > li:nth-child(5) .door { --door: #005051; --door-2: #006061; }
 
 .door { display: grid; gap: .6rem; width: 100%; text-align: left; }
 .door__frame {
@@ -386,6 +386,22 @@ html[data-mode="dark"] .doors__row > li:nth-child(5) .door { --door: #201f1d; --
 .door:hover .door__glow, .door:focus-visible .door__glow { opacity: 1; }
 .door.is-opening .door__panel { transform: perspective(1000px) rotateY(-88deg); }
 .door.is-opening .door__glow { opacity: 1; }
+
+/* ---------- archive ---------- */
+.arch { padding-block: 5rem 1rem; }
+.arch__in { width: min(100% - (var(--gut) * 2), var(--shell)); margin-inline: auto; }
+.arch__title { margin: .7rem 0 0; font-size: clamp(2rem, 7vw, 3.2rem); line-height: .96; letter-spacing: -.04em; font-weight: 500; }
+.arch__lede { margin: .9rem 0 2.2rem; max-width: 34rem; color: var(--ink-soft); }
+.arch__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.arch__row { display: grid; grid-template-columns: 1fr; gap: .1rem .9rem; padding: .8rem 0; border-bottom: 1px solid var(--line-2); }
+.arch__name { font-weight: 500; letter-spacing: -.01em; }
+.arch__name a { border-bottom: 1px solid var(--line); }
+.arch__blurb { color: var(--muted); font-size: .9rem; }
+.arch__cat, .arch__year { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+@media (min-width: 720px) {
+  .arch__row { grid-template-columns: 16rem minmax(0, 1fr) 9rem 3.4rem; align-items: baseline; }
+  .arch__year { text-align: right; }
+}
 
 /* ---------- SmartVision band ---------- */
 .sv {
@@ -610,3 +626,186 @@ html[data-mode="dark"] .doors__row > li:nth-child(5) .door { --door: #201f1d; --
   .bar, .sheet, .hero__cta, .hero__scroll { display: none !important; }
   body { background: #fff; color: #000; }
 }
+
+
+/* ==========================================================================
+   ART DIRECTION PASS
+   Display serif for the big statements, warm paper, brass signal,
+   five jewel doors, grain. Later rules win, so this block overrides.
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('instrument-serif-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+
+:root {
+  --display: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --paper: #EDE8E0;
+  --paper-2: #E1D9CD;
+  --card: #F7F3EC;
+  --ink: #171310;
+  --ink-soft: #4B423A;
+  --muted: #7C7268;
+  --line: #D6CBB9;
+  --line-2: rgba(23, 19, 16, .09);
+  --signal: #9A6B1E;
+  --signal-deep: #6E4C13;
+  --on-signal: #F7F3EC;
+  --on-dark-accent: #D8B473;
+  --wall: #E6DED2;
+  --shadow: 0 30px 70px -42px rgba(23, 19, 16, .55);
+}
+html[data-mode="dark"] {
+  --paper: #131110;
+  --paper-2: #1B1817;
+  --card: #1A1716;
+  --ink: #F4EFE6;
+  --ink-soft: #D8CFC1;
+  --muted: #A0958A;
+  --line: rgba(216, 180, 115, .20);
+  --line-2: rgba(216, 180, 115, .11);
+  --signal: #D8B473;
+  --signal-deep: #A98A4E;
+  --on-signal: #131110;
+  --on-dark-accent: #D8B473;
+  --wall: #1E1A18;
+  --shadow: 0 30px 70px -40px rgba(0, 0, 0, .95);
+}
+
+/* --- display type --- */
+.hero__h1, .sec-title, .room__title, .arch__title, .sv__title,
+.contact__title, .proj__title, .story__item h3, .specimen__list li, .story__num {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: -.005em;
+}
+.hero__h1 { line-height: .86; letter-spacing: -.012em; }
+.hero__h1 .hero__sub {
+  font-family: 'Onest', ui-sans-serif, system-ui, sans-serif;
+  font-weight: 400; letter-spacing: -.02em; color: var(--muted);
+}
+.sec-title, .arch__title, .room__title, .contact__title { line-height: .92; letter-spacing: -.008em; }
+.sv__title { line-height: .88; letter-spacing: -.01em; }
+.proj__title { letter-spacing: 0; font-size: clamp(1.4rem, 5.6vw, 1.95rem); }
+.story__item h3 { letter-spacing: 0; font-size: clamp(1.45rem, 5.2vw, 2.05rem); }
+.story__num { color: var(--signal); letter-spacing: .02em; }
+.specimen__list li { letter-spacing: 0; }
+.arch__title { font-size: clamp(2.2rem, 7.4vw, 3.4rem); }
+
+/* --- brass signal + rules --- */
+.eyebrow .dot { background: var(--signal); box-shadow: 0 0 0 4px color-mix(in srgb, var(--signal) 20%, transparent); }
+.sec-lede, .arch__lede { color: var(--ink-soft); }
+
+/* --- paper grain, keeps the flat cream from looking like a wireframe --- */
+body::after {
+  content: ''; position: fixed; inset: 0; z-index: 2; pointer-events: none;
+  opacity: .5; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23g)' opacity='.09'/%3E%3C/svg%3E");
+}
+html[data-mode="dark"] body::after { mix-blend-mode: screen; opacity: .34; }
+
+/* --- doors: colour carries the weight --- */
+.door__frame {
+  box-shadow:
+    inset 0 0 0 1px var(--line-2),
+    0 26px 44px -32px color-mix(in srgb, var(--door) 65%, #000);
+}
+.door__panel {
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .045) 0 1px, transparent 1px 9px),
+    linear-gradient(168deg, var(--door-2), var(--door) 58%);
+}
+.door__num {
+  font-family: var(--display); font-size: 1rem; letter-spacing: .06em;
+  color: rgba(255, 255, 255, .58);
+}
+.door__cap { letter-spacing: -.01em; }
+.door:hover .door__panel, .door:focus-visible .door__panel {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .12),
+    18px 12px 34px -18px color-mix(in srgb, var(--door) 80%, #000);
+}
+
+/* --- project shots on the cards --- */
+.proj__shot {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 10;
+  object-fit: cover; object-position: top center;
+  border-radius: .75rem; border: 1px solid var(--line-2);
+  background: var(--paper-2); margin-bottom: 1rem;
+}
+.proj--lead .proj__shot { aspect-ratio: 16 / 9; }
+@media (min-width: 860px) {
+  .proj--lead .proj__shot { aspect-ratio: 16 / 7; }
+}
+
+/* --- flow diagram inside a project card --- */
+.flow {
+  list-style: none; margin: 1.3rem 0 0; padding: .55rem .9rem;
+  display: grid; gap: 0;
+  border: 1px solid var(--line-2); border-radius: .9rem;
+  background: color-mix(in srgb, var(--paper-2) 45%, transparent);
+  max-width: 40rem;
+}
+.flow__step {
+  position: relative;
+  display: grid; grid-template-columns: 1.55rem 1fr; gap: .75rem;
+  padding: .62rem 0;
+}
+.flow__step + .flow__step { border-top: 1px solid var(--line-2); }
+.flow__dot {
+  width: 1.55rem; height: 1.55rem; border-radius: 50%;
+  display: grid; place-items: center;
+  font-family: var(--display); font-size: .8rem; line-height: 1;
+  background: var(--signal); color: var(--on-signal);
+  font-variant-numeric: tabular-nums;
+}
+.flow__body { display: grid; gap: .1rem; }
+.flow__label { font-size: .62rem; letter-spacing: .17em; text-transform: uppercase; color: var(--muted); }
+.flow__title { font-size: .96rem; line-height: 1.3; letter-spacing: -.01em; }
+.flow__note { font-size: .84rem; line-height: 1.45; color: var(--ink-soft); }
+.flow__cap { margin-top: .8rem; font-size: .8rem; color: var(--muted); max-width: 40rem; }
+
+/* --- shots on non-lead rows read as an editorial image, not a banner --- */
+.proj:not(.proj--lead) .proj__shot { max-width: 32rem; }
+
+/* --- screenshot mode (?shot=1) : everything settled, nothing mid-animation --- */
+html.is-shot [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+html.is-shot .room.is-current { animation: none !important; }
+html.is-shot .door__panel { transition: none !important; }
+
+/* the canvas itself carries the paper colour, so sticky blur samples it in dark mode */
+html { background: var(--paper); }
+html.is-shot *, html.is-shot *::before, html.is-shot *::after {
+  transition-duration: 0s !important;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+}
+
+/* --- the five door colours as a hairline under the hero --- */
+.spectrum {
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  height: 6px; margin-top: 2.6rem;
+}
+.spectrum i { display: block; height: 100%; }
+.spectrum i:nth-child(1) { background: #345188; }
+.spectrum i:nth-child(2) { background: #703d6c; }
+.spectrum i:nth-child(3) { background: #355f26; }
+.spectrum i:nth-child(4) { background: #803d0e; }
+.spectrum i:nth-child(5) { background: #006262; }
+html[data-mode="dark"] .spectrum i:nth-child(1) { background: #375283; }
+html[data-mode="dark"] .spectrum i:nth-child(2) { background: #6d3f6a; }
+html[data-mode="dark"] .spectrum i:nth-child(3) { background: #395e2c; }
+html[data-mode="dark"] .spectrum i:nth-child(4) { background: #7c401a; }
+html[data-mode="dark"] .spectrum i:nth-child(5) { background: #006061; }
+
+/* taller doors on a wide screen: they should feel like architecture */
+@media (min-width: 900px) {
+  .door__frame { height: clamp(17rem, 27vw, 22rem); }
+  .door__panel { padding: 3rem 1.15rem 1.4rem; }
+}
+html[data-mode="dark"] .hero__print img { filter: brightness(1.12) contrast(1.05); }

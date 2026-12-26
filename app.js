@@ -232,3 +232,41 @@ const onScroll = () => {
 };
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
+
+
+/* ---------- screenshot mode: ?shot=1&mode=dark&room=build&y=2400 ---------- */
+{
+  const params = new URLSearchParams(location.search);
+  if (params.has('shot')) {
+    document.documentElement.classList.add('is-shot');
+    const m = params.get('mode');
+    if (m === 'dark' || m === 'light') applyTheme(m);
+    const room = params.get('room');
+    if (room) {
+      const btn = document.querySelector('[data-room="' + room + '"]');
+      if (btn) btn.click();
+    }
+    const y = parseInt(params.get('y') || '0', 10);
+    const sel = params.get('sel');
+    const settle = () => {
+      document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-in'));
+      const target = sel ? document.querySelector(sel) : null;
+      if (target) {
+        const sc = target.closest('.sheet__scroll');
+        if (sc) {
+          sc.scrollTop = target.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - 14;
+        } else {
+          document.documentElement.scrollTop = target.getBoundingClientRect().top + window.scrollY - 60;
+          document.body.scrollTop = document.documentElement.scrollTop;
+        }
+      } else if (y) {
+        document.documentElement.scrollTop = y;
+      }
+    };
+    if (lenis) { lenis.destroy(); lenis = null; }
+    document.documentElement.style.scrollBehavior = 'auto';
+    requestAnimationFrame(settle);
+    setTimeout(settle, 400);
+    setTimeout(settle, 1200);
+  }
+}
