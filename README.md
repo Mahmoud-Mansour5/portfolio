@@ -1,5 +1,9 @@
 # Mahmoud Mansour — portfolio
 
+**Live site: [mahmoud-mansour5.github.io/portfolio](https://mahmoud-mansour5.github.io/portfolio/)**
+
+![The portfolio](preview-portfolio.png)
+
 A static personal site: five doors, one per skill, that open onto the work in
 that field; a numbered story timeline; light and dark mode.
 
