@@ -897,3 +897,102 @@ html[data-mode="dark"] .hero__print::before {
         the last line of a room is not hidden behind the browser toolbar. */
   .sheet { height: 100dvh; }
 }
+
+/* ==========================================================================
+   Project page (the door template). One project, laid out as a page: what it
+   is, what he did, the result, the artifact. Mobile first, two columns from
+   860px. The other doors keep the old card markup until this is approved.
+   ========================================================================== */
+.proj--page {
+  background: none; border: 0; border-radius: 0;
+  padding: 0; margin-top: 2rem;
+}
+.proj--page .proj__top { display: grid; gap: 1.2rem; }
+.proj--page .proj__head { display: grid; gap: .45rem; align-content: start; }
+.proj--page .proj__title { font-size: clamp(2rem, 9vw, 3.1rem); line-height: .95; letter-spacing: -.03em; margin-top: .1rem; }
+.proj__sub {
+  font-size: clamp(1.02rem, 4.2vw, 1.22rem); line-height: 1.35;
+  color: var(--ink-soft); letter-spacing: -.01em; max-width: 30rem;
+}
+.proj--page .tags { margin-top: .3rem; }
+.proj--page .proj__links { margin-top: .2rem; }
+
+.proj__fig { margin: 0; display: grid; gap: .55rem; }
+.proj__fig .proj__shot {
+  width: 100%; height: auto; max-width: none; aspect-ratio: 16 / 10;
+  object-fit: cover; object-position: top center;
+  border-radius: .45rem; border: 1px solid var(--line-2); display: block;
+}
+.proj__fig figcaption { font-size: .82rem; line-height: 1.45; color: var(--muted); }
+
+.proj__body { display: grid; gap: 0; margin-top: .4rem; }
+.proj__block { padding-top: 1.5rem; margin-top: 1.5rem; border-top: 1px solid var(--line-2); }
+.proj__block h4 {
+  font-size: .74rem; letter-spacing: .13em; text-transform: uppercase;
+  color: var(--muted); font-weight: 600; margin: 0 0 .6rem;
+}
+.proj__block p { margin: 0; color: var(--ink-soft); font-size: 1rem; line-height: 1.6; max-width: 40rem; }
+.proj__block ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .7rem; }
+.proj__block li {
+  position: relative; padding-left: 1.1rem;
+  color: var(--ink-soft); font-size: 1rem; line-height: 1.55; max-width: 40rem;
+}
+.proj__block li::before {
+  content: ''; position: absolute; left: 0; top: .55em;
+  width: .38rem; height: .38rem; border-radius: 50%; background: var(--signal-deep);
+}
+.proj__facts { display: grid; gap: 1.2rem 1.4rem; margin: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.proj__facts dt {
+  font-family: var(--display); font-size: clamp(1.6rem, 6.4vw, 2.1rem);
+  line-height: 1; letter-spacing: -.02em; color: var(--signal-deep);
+}
+.proj__facts dd { margin: .35rem 0 0; font-size: .85rem; line-height: 1.45; color: var(--muted); }
+
+@media (min-width: 860px) {
+  .proj--page { margin-top: 2.4rem; }
+  .proj--page .proj__top { grid-template-columns: 1.02fr .98fr; gap: 2.4rem; align-items: start; }
+  .proj--page .proj__title { font-size: clamp(2.6rem, 4.2vw, 3.4rem); }
+  .proj__fig .proj__shot { aspect-ratio: 16 / 11; }
+  .proj__body { grid-template-columns: 1fr 1fr; gap: 0 2.6rem; }
+  .proj__body > .proj__block:first-child { grid-column: 1 / -1; }
+  .proj__block p, .proj__block li { font-size: 1.02rem; }
+  .proj__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* a room whose first project is a full page: the field name steps back to an
+   overline, so the project title is the only headline in view */
+.room--project { padding-top: .6rem; }
+.room--project .room__num,
+.room--project .room__title {
+  display: inline-block; font-family: var(--sans); font-weight: 600;
+  font-size: .74rem; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--muted); line-height: 1.2;
+}
+.room--project .room__num { margin-right: .5rem; }
+.room--project .room__num::after { content: '·'; margin-left: .5rem; }
+.room--project .room__lede { margin-top: .7rem; font-size: 1rem; }
+
+/* ==========================================================================
+   Phone top bar: the section links get their own slim row, so the page can be
+   jumped around without scrolling 10,000px. The bar is taller on a phone, so
+   --bar-h grows with it and the sticky story meter follows.
+   ========================================================================== */
+@media (max-width: 899px) {
+  :root { --bar-h: 5.15rem; }
+
+  .bar__in {
+    height: auto; min-height: var(--bar-h);
+    flex-wrap: wrap; align-items: center;
+    padding-block: .3rem 0;
+  }
+  .bar__nav {
+    display: flex; order: 3; flex: 0 0 100%;
+    gap: 1.15rem; font-size: .8rem; color: var(--ink-soft);
+    overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    padding-block: .42rem .58rem; margin-top: .3rem;
+    border-top: 1px solid var(--line-2);
+  }
+  .bar__nav::-webkit-scrollbar { display: none; }
+  .bar__nav a { white-space: nowrap; padding-block: .12rem; }
+  .sheet__bar { height: 3.5rem; }
+}
