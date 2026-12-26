@@ -153,6 +153,7 @@ section[id] { scroll-margin-top: calc(var(--bar-h) + 1rem); }
   letter-spacing: .02em; color: var(--muted);
   white-space: nowrap;
 }
+.bar__br { display: none; }
 .bar__dot { width: .5rem; height: .5rem; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 3px rgba(107, 92, 92, .22); }
 .bar__nav { display: none; gap: 1.4rem; font-size: .85rem; color: var(--ink-soft); }
 .bar__nav a { position: relative; padding-block: .2rem; }
@@ -364,6 +365,13 @@ html[data-mode="dark"] .doors__row > li:nth-child(5) .door { --door: #005051; --
 .door:hover .door__glow, .door:focus-visible .door__glow { opacity: 1; }
 .door.is-opening .door__panel { transform: perspective(1000px) rotateY(-88deg); }
 .door.is-opening .door__glow { opacity: 1; }
+
+/* the header role is a long CV line: it sets on two lines on small screens
+   instead of being clipped, and stays on one line once there is room */
+@media (max-width: 1099px) {
+  .bar__role { white-space: normal; }
+  .bar__br { display: inline; }
+}
 
 /* ---------- archive ---------- */
 .arch { padding-block: 5rem 1rem; }
