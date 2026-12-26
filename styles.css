@@ -1035,4 +1035,3 @@ html[data-mode="dark"] .hero__print::before {
 /* project links: give them a hover state and an arrow that matches the underline */
 .proj__links a { border-bottom-color: var(--signal-deep); transition: color .25s, border-color .25s; }
 .proj__links a:hover { color: var(--signal-deep); border-bottom-color: var(--ink); }
-.proj__links a::after { content: ' ↗'; font-size: .92em; }
