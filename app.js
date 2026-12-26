@@ -20,10 +20,14 @@ if (!reduce.matches) {
   requestAnimationFrame(raf);
 }
 
+/* the bar is one row on desktop and two on a phone, so the offset is measured
+   instead of hard-coded, or headings land under it */
+const barOffset = () => (document.querySelector('.bar')?.offsetHeight || 68) + 6;
+
 const scrollToTarget = (target) => {
   const el = typeof target === 'string' ? $(target) : target;
   if (!el) return;
-  if (lenis) lenis.scrollTo(el, { offset: -68, duration: 1.2 });
+  if (lenis) lenis.scrollTo(el, { offset: -barOffset(), duration: 1.2 });
   else el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 };
 
@@ -256,7 +260,7 @@ onScroll();
         if (sc) {
           sc.scrollTop = target.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - 14;
         } else {
-          document.documentElement.scrollTop = target.getBoundingClientRect().top + window.scrollY - 60;
+          document.documentElement.scrollTop = target.getBoundingClientRect().top + window.scrollY - barOffset();
           document.body.scrollTop = document.documentElement.scrollTop;
         }
       } else if (y) {
