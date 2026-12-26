@@ -809,3 +809,29 @@ html[data-mode="dark"] .spectrum i:nth-child(5) { background: #006061; }
   .door__panel { padding: 3rem 1.15rem 1.4rem; }
 }
 html[data-mode="dark"] .hero__print img { filter: brightness(1.12) contrast(1.05); }
+
+/* ---------- portrait: cropped at the hands, with a soft circular halo ---------- */
+.hero__print::before {
+  content: ''; position: absolute; left: 50%; top: 6%;
+  width: 66%; aspect-ratio: 1; transform: translateX(-50%);
+  border-radius: 50%; z-index: 0;
+  background: radial-gradient(circle at 50% 42%,
+    rgba(154, 107, 30, .26) 0%,
+    rgba(154, 107, 30, .11) 40%,
+    rgba(154, 107, 30, 0) 66%);
+  filter: blur(12px);
+  pointer-events: none;
+}
+html[data-mode="dark"] .hero__print::before {
+  background: radial-gradient(circle at 50% 42%,
+    rgba(216, 180, 115, .19) 0%,
+    rgba(216, 180, 115, .05) 40%,
+    rgba(216, 180, 115, 0) 66%);
+}
+.hero__print img { max-height: 62vh; }
+@media (min-width: 900px) {
+  .hero__print { max-width: 33rem; }
+  .hero__print img { max-height: min(74vh, 42rem); }
+}
+
+/* crop only: no masking, the photo simply ends below his hands */
