@@ -250,6 +250,15 @@ onScroll();
       const btn = document.querySelector('[data-room="' + room + '"]');
       if (btn) btn.click();
     }
+    const card = params.get('card');
+    if (card) {
+      window.setTimeout(() => {
+        const t = card === '1'
+          ? document.querySelector('.room.is-current [data-lb]')
+          : document.querySelector(`.arch__row[data-slug="${card}"] [data-lb]`);
+        if (t) t.click();
+      }, 700);
+    }
     const y = parseInt(params.get('y') || '0', 10);
     const sel = params.get('sel');
     const settle = () => {
@@ -273,4 +282,223 @@ onScroll();
     setTimeout(settle, 400);
     setTimeout(settle, 1200);
   }
+}
+
+/* ------------------------------------------------------------------ *
+ * Project card. Click a project image, get the plate and its story.
+ * The card is one element reused for every project; the words come from
+ * the page markup itself, so there is only ever one copy of them.
+ * ------------------------------------------------------------------ */
+const lb = $('#lb');
+
+if (lb) {
+  const lbCard = $('.lb__card', lb);
+  const lbImg = $('.lb__img', lb);
+  const lbKicker = $('.lb__kicker', lb);
+  const lbTitle = $('.lb__title', lb);
+  const lbText = $('.lb__text', lb);
+  const lbTags = $('.lb__tags', lb);
+  const lbLink = $('.lb__link', lb);
+  const lbCount = $('.lb__count', lb);
+  const lbPrev = $('[data-lb-prev]', lb);
+  const lbNext = $('[data-lb-next]', lb);
+
+  let triggers = [];
+  let index = 0;
+  let lastTrigger = null;
+  let lbOpen = false;
+  let closeTimer = 0;
+
+  const textOf = (el, sel) => ($(sel, el)?.textContent || '').replace(/\s+/g, ' ').trim();
+
+  const pageData = (page) => {
+    const sub = textOf(page, '.proj__sub');
+    const para = textOf(page, '.proj__block p');
+    const img = $('.proj__shot', page);
+    return {
+      kicker: textOf(page, '.proj__kicker'),
+      title: textOf(page, '.proj__title'),
+      text: [sub ? sub + '.' : '', para].filter(Boolean).join(' '),
+      tags: $$('.tags li', page).map((li) => li.textContent.trim()),
+      src: img?.getAttribute('src') || '',
+      alt: img?.getAttribute('alt') || '',
+      href: $('.proj__links a[href^="http"]', page)?.href || '',
+    };
+  };
+
+  const rowData = (row) => ({
+    kicker: [textOf(row, '.arch__cat'), textOf(row, '.arch__year')].filter(Boolean).join(' · '),
+    title: textOf(row, '.arch__name'),
+    text: textOf(row, '.arch__blurb') + '.',
+    tags: [],
+    src: row.dataset.full || '',
+    alt: textOf(row, '.arch__name') + ' plate.',
+    href: $('.arch__name a[href^="http"]', row)?.href || '',
+  });
+
+  /* a row points at the same project as a page: use the page's longer text */
+  const pages = new Map();
+  $$('.proj--page').forEach((page) => {
+    const src = $('.proj__shot', page)?.getAttribute('src') || '';
+    const slug = (src.match(/cover-([a-z]+)\./) || [])[1];
+    if (slug) pages.set(slug, page);
+  });
+
+  const dataFor = (trigger) => {
+    const row = trigger.closest('.arch__row');
+    if (row) {
+      const data = rowData(row);
+      const page = pages.get(row.dataset.slug);
+      if (page) {
+        const rich = pageData(page);
+        data.text = rich.text;
+        data.kicker = rich.kicker;
+        if (!data.href) data.href = rich.href;
+        data.tags = rich.tags;
+      }
+      return data;
+    }
+    return pageData(trigger.closest('.proj--page') || document);
+  };
+
+  const fill = (data) => {
+    lbImg.src = data.src;
+    lbImg.alt = data.alt;
+    lbKicker.textContent = data.kicker;
+    lbTitle.textContent = data.title;
+    lbText.textContent = data.text;
+    lbTags.innerHTML = '';
+    data.tags.forEach((t) => {
+      const li = document.createElement('li');
+      li.textContent = t;
+      lbTags.appendChild(li);
+    });
+    lbTags.hidden = !data.tags.length;
+    if (data.href) {
+      lbLink.href = data.href;
+      lbLink.hidden = false;
+    } else {
+      lbLink.removeAttribute('href');
+      lbLink.hidden = true;
+    }
+    lbCount.textContent = `${String(index + 1).padStart(2, '0')} / ${String(triggers.length).padStart(2, '0')}`;
+    const many = triggers.length > 1;
+    lbPrev.hidden = !many;
+    lbNext.hidden = !many;
+    lbCard.scrollTop = 0;
+    $('.lb__body', lb).scrollTop = 0;
+  };
+
+  const show = (i) => {
+    if (!triggers.length) return;
+    index = (i + triggers.length) % triggers.length;
+    fill(dataFor(triggers[index]));
+  };
+
+  const open = (trigger) => {
+    const group = trigger.closest('.room--project') || trigger.closest('.arch__list');
+    triggers = group
+      ? $$('[data-lb]', group)
+      : $$('[data-lb]');
+    lastTrigger = trigger;
+    show(triggers.indexOf(trigger));
+    window.clearTimeout(closeTimer);
+    lb.hidden = false;
+    lbOpen = true;
+    html.classList.add('is-locked');
+    lenis?.stop();
+    requestAnimationFrame(() => {
+      lb.classList.add('is-open');
+      lbCard.focus({ preventScroll: true });
+    });
+  };
+
+  const close = () => {
+    if (!lbOpen) return;
+    lbOpen = false;
+    lb.classList.remove('is-open');
+    if (!sheetOpen) {
+      html.classList.remove('is-locked');
+      lenis?.start();
+    }
+    closeTimer = window.setTimeout(() => {
+      lb.hidden = true;
+      lbImg.removeAttribute('src');
+      lastTrigger?.focus({ preventScroll: true });
+    }, 380);
+  };
+
+  /* every project image becomes a button; the archive thumbnails too */
+  $$('.proj__shot').forEach((img) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'shot__btn';
+    btn.setAttribute('data-lb', '');
+    btn.setAttribute('aria-label', `Open the card for ${textOf(img.closest('.proj--page') || document, '.proj__title') || 'this project'}`);
+    img.replaceWith(btn);
+    btn.appendChild(img);
+  });
+  $$('.arch__thumb img').forEach((img) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.setAttribute('data-lb', '');
+    btn.setAttribute('aria-label', 'Open this project card');
+    img.replaceWith(btn);
+    btn.appendChild(img);
+  });
+
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-lb]');
+    if (trigger) {
+      e.preventDefault();
+      open(trigger);
+      return;
+    }
+    if (e.target.closest('[data-lb-close]')) close();
+  });
+
+  lbPrev?.addEventListener('click', () => show(index - 1));
+  lbNext?.addEventListener('click', () => show(index + 1));
+
+  /* Escape and the arrow keys belong to the card while it is open, so the
+     key handler that closes the room sheet never sees them first */
+  document.addEventListener('keydown', (e) => {
+    if (!lbOpen) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      e.stopPropagation();
+      close();
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      show(index + 1);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      show(index - 1);
+    } else if (e.key === 'Tab') {
+      const focusables = $$('button, a[href], [tabindex]:not([tabindex="-1"])', lb)
+        .filter((el) => el.offsetParent !== null);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  }, true);
+
+  /* the light behind the plate follows the pointer */
+  lbCard.addEventListener('pointermove', (e) => {
+    const r = lbCard.getBoundingClientRect();
+    lbCard.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
+    lbCard.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
+  });
+
+  /* swiping sideways on the plate moves between projects */
+  let touchX = null;
+  lbCard.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+  lbCard.addEventListener('touchend', (e) => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if (Math.abs(dx) > 60 && triggers.length > 1) show(index + (dx < 0 ? 1 : -1));
+  }, { passive: true });
 }
