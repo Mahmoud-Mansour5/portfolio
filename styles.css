@@ -506,19 +506,29 @@ html[data-mode="dark"] .doors__row > li:nth-child(5) .door { --door: #005051; --
   gap: 1rem 1.75rem; margin-top: 1.8rem;
 }
 .contact__reach .contact__mail { margin-top: 0; }
-.contact__social { display: flex; align-items: center; gap: .7rem; }
+.contact__social { display: flex; align-items: center; gap: .7rem; margin: 0; padding: 0; }
+.contact__social li { display: block; flex: 0 0 auto; }
 
+/* Fixed px sizes on purpose: a phone's font-size setting must not scale the
+   tiles, and the max-* pair stops them from ever growing past the box. */
 .social {
   display: grid; place-items: center;
-  width: 4.3rem; height: 4.3rem;
-  border-radius: 1.25rem;
+  width: 69px; height: 69px;
+  max-width: 69px; max-height: 69px;
+  flex: 0 0 auto;
+  border-radius: 20px;
   border: 1px solid color-mix(in srgb, var(--signal) 34%, var(--line));
   background: linear-gradient(155deg, color-mix(in srgb, var(--signal) 8%, var(--card)), var(--card));
   color: var(--signal-deep);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 14px 28px -22px rgba(107, 69, 16, .8);
   transition: transform .45s var(--ease), background .35s, color .35s, border-color .35s, box-shadow .45s var(--ease);
 }
-.social svg { width: 1.95rem; height: 1.95rem; fill: currentColor; }
+.social svg {
+  display: block;
+  width: 31px; height: 31px;
+  max-width: 31px; max-height: 31px;
+  fill: currentColor;
+}
 .social:hover, .social:focus-visible {
   color: var(--paper);
   border-color: transparent;
@@ -536,8 +546,15 @@ html[data-mode="dark"] .social:hover, html[data-mode="dark"] .social:focus-visib
 }
 @media (max-width: 480px) {
   .contact__reach { gap: 1rem 1.15rem; }
-  .social { width: 3.9rem; height: 3.9rem; border-radius: 1.15rem; }
-  .social svg { width: 1.75rem; height: 1.75rem; }
+  .social {
+    width: 62px; height: 62px;
+    max-width: 62px; max-height: 62px;
+    border-radius: 18px;
+  }
+  .social svg {
+    width: 28px; height: 28px;
+    max-width: 28px; max-height: 28px;
+  }
 }
 
 /* ---------- footer ---------- */
