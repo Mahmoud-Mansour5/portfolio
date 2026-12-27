@@ -442,7 +442,7 @@ if (lb) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.setAttribute('data-lb', '');
-    btn.setAttribute('aria-label', 'Open this project card');
+    btn.setAttribute('aria-label', `Open the card for ${textOf(img.closest('.arch__row') || document, '.arch__name') || 'this project'}`);
     img.replaceWith(btn);
     btn.appendChild(img);
   });
