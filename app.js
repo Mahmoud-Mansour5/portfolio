@@ -179,7 +179,7 @@ document.addEventListener('keydown', (e) => {
 /* ------------------------------------------------------------------ *
  * Reveals
  * ------------------------------------------------------------------ */
-const revealTargets = $$('.sec-head, .door, .proj, .sv__facts, .sv__foot, .kit__col, .certs, .contact__title, .contact__mail, .contact__links, .hero__lede, .hero__cta');
+const revealTargets = $$('.sec-head, .door, .proj, .sv__facts, .sv__foot, .kit__col, .certs, .contact__title, .contact__mail, .contact__social, .hero__lede, .hero__cta');
 revealTargets.forEach((el) => el.setAttribute('data-reveal', ''));
 if ('IntersectionObserver' in window && !reduce.matches) {
   const io = new IntersectionObserver((entries) => {
